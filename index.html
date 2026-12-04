@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO Meta Tags -->
+  <title>Kartik Bhole — Backend & Python Engineer</title>
+  <meta name="title" content="Kartik Bhole — Backend & Python Engineer" />
+  <meta name="description" content="Portfolio of Kartik Bhole, B.Tech CSE ’27 student building concurrency-safe REST APIs, distributed backend services, and ML-powered web applications with Python, FastAPI, Django, PostgreSQL, Redis, and Docker." />
+  <meta name="author" content="Kartik Bhole" />
+  <meta name="theme-color" content="#fefae0" id="theme-color-meta" />
+
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kartik Bhole — Backend & Python Engineer" />
+  <meta property="og:description" content="Building concurrency-safe REST APIs, distributed backend services, and ML-powered web applications with Python, FastAPI, Django, PostgreSQL, Redis, and Docker." />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Kartik Bhole — Backend & Python Engineer" />
+  <meta name="twitter:description" content="Backend & Python Engineer | B.Tech CSE ’27 | Open To Work" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Prevent flash of incorrect theme before render -->
+  <script>
+    (function () {
+      try {
+        const stored = localStorage.getItem('kb-theme');
+        if (stored === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        // Fallback safely to Light Theme if storage is restricted
+      }
+    })();
+  </script>
+
+  <!-- Tailwind CSS CDN & Palette Configuration -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            olive: '#606c38',
+            forest: '#283618',
+            cream: '#fefae0',
+            ochre: '#dda15e',
+            rust: '#bc6c25',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Theme Tokens strictly derived from ["#606c38", "#283618", "#fefae0", "#dda15e", "#bc6c25"] -->
+  <style>
+    :root {
+      --nav-height: 4.5rem;
+
+      --bg-page: #fefae0;
+      --bg-surface: rgba(96, 108, 56, 0.055);
+      --bg-surface-elevated: rgba(221, 161, 94, 0.13);
+      --bg-nav: rgba(254, 250, 224, 0.90);
+      --border-subtle: rgba(96, 108, 56, 0.24);
+      --border-strong: rgba(96, 108, 56, 0.45);
+      --text-primary: #283618;
+      --text-secondary: #606c38;
+      --accent-primary: #bc6c25;
+      --accent-warm: #dda15e;
+
+      /* SVG Diagram Tokens (Light Mode) */
+      --svg-canvas: rgba(96, 108, 56, 0.05);
+      --svg-box-fill: #fefae0;
+      --svg-box-highlight: rgba(221, 161, 94, 0.22);
+      --svg-box-stroke: #606c38;
+      --svg-highlight-stroke: #bc6c25;
+      --svg-text-main: #283618;
+      --svg-text-sub: #606c38;
+      --svg-text-accent: #bc6c25;
+      --svg-arrow: #606c38;
+      --svg-bar-track: rgba(96, 108, 56, 0.18);
+      --svg-bar-fill: #606c38;
+      --svg-bar-accent: #bc6c25;
+      --svg-container-stroke: rgba(96, 108, 56, 0.45);
+    }
+
+    html.dark {
+      --bg-page: #283618;
+      --bg-surface: rgba(96, 108, 56, 0.18);
+      --bg-surface-elevated: rgba(96, 108, 56, 0.30);
+      --bg-nav: rgba(40, 54, 24, 0.92);
+      --border-subtle: rgba(221, 161, 94, 0.22);
+      --border-strong: rgba(221, 161, 94, 0.42);
+      --text-primary: #fefae0;
+      --text-secondary: rgba(254, 250, 224, 0.78);
+      --accent-primary: #dda15e;
+      --accent-warm: #bc6c25;
+
+      /* SVG Diagram Tokens (Dark Mode) */
+      --svg-canvas: rgba(96, 108, 56, 0.16);
+      --svg-box-fill: #283618;
+      --svg-box-highlight: rgba(188, 108, 37, 0.22);
+      --svg-box-stroke: #606c38;
+      --svg-highlight-stroke: #dda15e;
+      --svg-text-main: #fefae0;
+      --svg-text-sub: rgba(254, 250, 224, 0.78);
+      --svg-text-accent: #dda15e;
+      --svg-arrow: #dda15e;
+      --svg-bar-track: rgba(254, 250, 224, 0.14);
+      --svg-bar-fill: #dda15e;
+      --svg-bar-accent: #bc6c25;
+      --svg-container-stroke: rgba(221, 161, 94, 0.40);
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      overflow-x: clip;
+    }
+
+    /* Consistent responsive layout container across all sections */
+    .site-container {
+      width: 100%;
+      max-width: 85rem; /* 1360px */
+      margin-inline: auto;
+    }
+
+    /* Full-screen initial viewport hero accounting for sticky navbar */
+    .hero-fullscreen {
+      min-height: calc(100vh - var(--nav-height));
+      min-height: calc(100svh - var(--nav-height));
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border-color: var(--border-subtle);
+    }
+
+    .surface-elevated {
+      background-color: var(--bg-surface-elevated);
+      border-color: var(--border-subtle);
+    }
+
+    .nav-glass {
+      background-color: var(--bg-nav);
+      border-color: var(--border-subtle);
+    }
+
+    /* Accessible Focus Ring using palette colors */
+    :focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-ochre/40 selection:text-forest dark:selection:bg-ochre/30 dark:selection:text-cream transition-colors duration-200">
+  <!-- Skip to Main Content Link for Keyboard Accessibility -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-forest focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-cream dark:focus:bg-ochre dark:focus:text-forest">
+    Skip to main content
+  </a>
+
+  <!-- =================================================================== -->
+  <!-- 1. STICKY NAVIGATION BAR                                            -->
+  <!-- =================================================================== -->
+  <header class="sticky top-0 z-40 border-b nav-glass backdrop-blur-md">
+    <nav class="site-container flex min-h-[4.5rem] items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-12" aria-label="Primary Navigation">
+      <!-- Left: Brand Wordmark -->
+      <a href="#top" class="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg py-1 pr-2 text-base font-semibold tracking-tight text-forest dark:text-cream">
+        <span class="font-mono text-sm font-semibold text-rust transition-colors group-hover:text-olive dark:text-ochre dark:group-hover:text-cream">kb/</span>
+        <span>Kartik Bhole</span>
+      </a>
+
+      <!-- Center: Desktop Navigation Links -->
+      <div class="hidden items-center gap-1.5 lg:flex">
+        <a href="#projects" class="whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium text-olive transition-colors duration-200 hover:bg-olive/10 hover:text-forest dark:text-cream/80 dark:hover:bg-olive/30 dark:hover:text-cream">Projects</a>
+        <a href="#skills" class="whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium text-olive transition-colors duration-200 hover:bg-olive/10 hover:text-forest dark:text-cream/80 dark:hover:bg-olive/30 dark:hover:text-cream">Skills</a>
+        <a href="#notes" class="whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium text-olive transition-colors duration-200 hover:bg-olive/10 hover:text-forest dark:text-cream/80 dark:hover:bg-olive/30 dark:hover:text-cream">Engineering Notes</a>
+        <a href="#education" class="whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium text-olive transition-colors duration-200 hover:bg-olive/10 hover:text-forest dark:text-cream/80 dark:hover:bg-olive/30 dark:hover:text-cream">Education</a>
+        <a href="#contact" class="whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium text-olive transition-colors duration-200 hover:bg-olive/10 hover:text-forest dark:text-cream/80 dark:hover:bg-olive/30 dark:hover:text-cream">Contact</a>
+      </div>
+
+      <!-- Right: Primary CTA, Theme Toggle & Mobile Menu Button -->
+      <div class="flex shrink-0 items-center gap-2.5">
+        <!-- Resume CTA (Desktop & Tablet) -->
+        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-lg border border-transparent bg-forest px-4 text-xs font-semibold tracking-wide text-cream transition-colors duration-200 hover:bg-rust dark:bg-ochre dark:text-forest dark:hover:bg-cream">
+          <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="12" y1="18" x2="12" y2="12" />
+            <polyline points="9 15 12 18 15 15" />
+          </svg>
+          <span>Resume (PDF)</span>
+        </a>
+
+        <!-- Light / Dark Theme Toggle -->
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-olive/30 bg-olive/5 text-forest transition-colors duration-200 hover:border-rust hover:bg-olive/10 hover:text-rust dark:border-ochre/30 dark:bg-olive/25 dark:text-ochre dark:hover:border-ochre dark:hover:bg-olive/40 dark:hover:text-cream">
+          <!-- Moon Icon (shown in Light Mode) -->
+          <svg id="icon-moon" class="block h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <!-- Sun Icon (shown in Dark Mode) -->
+          <svg id="icon-sun" class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+
+        <!-- Mobile & Tablet Hamburger Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-olive/30 bg-olive/5 text-forest transition-colors duration-200 hover:border-rust hover:bg-olive/10 lg:hidden dark:border-ochre/30 dark:bg-olive/25 dark:text-cream dark:hover:border-ochre dark:hover:bg-olive/40">
+          <svg id="icon-menu-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg id="icon-menu-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile & Tablet Navigation Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-olive/20 bg-cream px-5 pb-5 pt-3 sm:px-8 lg:hidden dark:border-ochre/20 dark:bg-forest">
+      <div class="site-container flex flex-col gap-1">
+        <a href="#projects" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-forest transition-colors hover:bg-olive/10 dark:text-cream dark:hover:bg-olive/30">Projects</a>
+        <a href="#skills" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-forest transition-colors hover:bg-olive/10 dark:text-cream dark:hover:bg-olive/30">Skills</a>
+        <a href="#notes" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-forest transition-colors hover:bg-olive/10 dark:text-cream dark:hover:bg-olive/30">Engineering Notes</a>
+        <a href="#education" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-forest transition-colors hover:bg-olive/10 dark:text-cream dark:hover:bg-olive/30">Education</a>
+        <a href="#contact" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-forest transition-colors hover:bg-olive/10 dark:text-cream dark:hover:bg-olive/30">Contact</a>
+        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-forest px-4 text-sm font-semibold text-cream transition-colors hover:bg-rust sm:hidden dark:bg-ochre dark:text-forest dark:hover:bg-cream">
+          <span>Resume (PDF)</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =================================================================== -->
+    <!-- 2. FULL-SCREEN HERO SECTION (EXCLUSIVE INITIAL VIEWPORT)            -->
+    <!-- =================================================================== -->
+    <section id="top" class="hero-fullscreen scroll-mt-[4.5rem] flex flex-col justify-center">
+      <div class="site-container px-5 pb-14 pt-10 sm:px-8 sm:pb-16 sm:pt-12 lg:px-12 lg:pb-20 lg:pt-14">
+        <div class="w-full max-w-4xl">
+          <!-- Availability Pill & Location -->
+          <div class="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2.5 sm:mb-7">
+            <div class="inline-flex items-center gap-2 rounded-full border border-ochre/70 bg-ochre/20 px-3.5 py-1.5 text-xs font-medium text-forest dark:border-ochre/45 dark:bg-ochre/15 dark:text-ochre">
+              <span class="h-2 w-2 shrink-0 rounded-full bg-rust dark:bg-ochre" aria-hidden="true"></span>
+              <span>Open to Collaborate</span>
+            </div>
+
+            <div class="inline-flex items-center gap-1.5 font-mono text-xs text-olive dark:text-cream/75">
+              <svg class="h-3.5 w-3.5 shrink-0 text-rust dark:text-ochre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Vadodara, India</span>
+            </div>
+          </div>
+
+          <!-- Primary H1 & Positioning Headline -->
+          <h1 class="text-4xl font-bold tracking-tight text-forest sm:text-5xl lg:text-6xl xl:text-[4.25rem] xl:leading-[1.08] dark:text-cream">
+            Kartik Bhole
+          </h1>
+          <p class="mt-4 font-mono text-sm font-medium leading-relaxed text-rust sm:text-base lg:text-lg dark:text-ochre">
+            Backend & Python Engineer | B.Tech CSE ’27 | Open To Work
+          </p>
+
+          <!-- 1-Sentence Value Proposition (Readable Measure) -->
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-forest/90 sm:mt-6 sm:text-lg lg:text-[1.1875rem] lg:leading-[1.7] dark:text-cream/85">
+            Building concurrency-safe REST APIs, distributed backend services, and ML-powered web applications with Python, FastAPI, Django, PostgreSQL, Redis, and Docker.
+          </p>
+
+          <!-- Primary & Secondary CTAs (Consistent Height, Padding & Radius) -->
+          <div class="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <a href="#projects" class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-transparent bg-forest px-6 py-3 text-sm font-semibold text-cream transition-colors duration-200 hover:bg-rust dark:bg-ochre dark:text-forest dark:hover:bg-cream">
+              <span>View Projects</span>
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <polyline points="19 12 12 19 5 12" />
+              </svg>
+            </a>
+
+            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-olive/40 bg-ochre/15 px-6 py-3 text-sm font-semibold text-forest transition-colors duration-200 hover:border-rust hover:bg-ochre/30 dark:border-ochre/45 dark:bg-olive/25 dark:text-cream dark:hover:border-ochre dark:hover:bg-olive/40">
+              <svg class="h-4 w-4 shrink-0 text-rust dark:text-ochre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download Resume</span>
+            </a>
+          </div>
+
+          <!-- Balanced Social & Direct Links -->
+          <div class="mt-9 border-t border-olive/20 pt-6 sm:mt-11 sm:pt-7 dark:border-ochre/20">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2.5 sm:gap-x-5">
+              <a href="https://github.com/IFO45" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-transparent px-3 py-2 text-sm font-medium text-forest transition-colors duration-200 hover:border-olive/25 hover:bg-olive/10 hover:text-rust dark:text-cream/90 dark:hover:border-ochre/30 dark:hover:bg-olive/30 dark:hover:text-ochre">
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <span>GitHub</span>
+                <span class="font-mono text-xs text-olive dark:text-cream/65">/IFO45</span>
+              </a>
+
+              <a href="https://www.linkedin.com/in/kartikbhole" target="_blank" rel="noopener noreferrer" data-placeholder-label="LinkedIn URL" class="inline-flex items-center gap-2 rounded-lg border border-transparent px-3 py-2 text-sm font-medium text-forest transition-colors duration-200 hover:border-olive/25 hover:bg-olive/10 hover:text-rust dark:text-cream/90 dark:hover:border-ochre/30 dark:hover:bg-olive/30 dark:hover:text-ochre">
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+                <span>LinkedIn</span>
+                <span class="font-mono text-xs text-olive dark:text-cream/65">/in/kartikbhole</span>
+              </a>
+
+              <a href="mailto:kartikbhole837@gmail.com" class="inline-flex items-center gap-2 rounded-lg border border-transparent px-3 py-2 text-sm font-medium text-forest transition-colors duration-200 hover:border-olive/25 hover:bg-olive/10 hover:text-rust dark:text-cream/90 dark:hover:border-ochre/30 dark:hover:bg-olive/30 dark:hover:text-ochre">
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+                <span>Email</span>
+                <span class="hidden sm:inline font-mono text-xs text-olive dark:text-cream/65">kartikbhole837@gmail.com</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. FEATURED PROJECTS (#projects) — BELOW THE FOLD                   -->
+    <!-- =================================================================== -->
+    <section id="projects" class="scroll-mt-[4.5rem] border-t border-olive/20 py-20 sm:py-24 lg:py-28 dark:border-ochre/20">
+      <div class="site-container px-5 sm:px-8 lg:px-12">
+        <!-- Section Header -->
+        <div class="mb-12">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-olive dark:text-ochre">01 / Featured Projects</p>
+          <h2 class="mt-2.5 text-2xl font-bold tracking-tight text-forest sm:text-3xl lg:text-4xl dark:text-cream">
+            Selected Backend & ML Systems
+          </h2>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-olive sm:text-base dark:text-cream/75">
+            Production-oriented architectures engineered for concurrency safety, measurable throughput, and fault tolerance.
+          </p>
+        </div>
+
+        <div class="space-y-10 lg:space-y-12">
+          <!-- ============================================================= -->
+          <!-- PROJECT 1: HIGH-CONCURRENCY RESERVATION ENGINE                -->
+          <!-- ============================================================= -->
+          <article class="surface-card rounded-2xl border p-6 transition-colors duration-200 hover:border-olive/45 sm:p-8 lg:p-10 dark:hover:border-ochre/40">
+            <!-- Header Row: Title & Tech Stack -->
+            <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+              <div>
+                <div class="flex items-center gap-2 font-mono text-xs font-medium text-rust dark:text-ochre">
+                  <span>CASE STUDY 01</span>
+                  <span aria-hidden="true">·</span>
+                  <span>DISTRIBUTED CONCURRENCY</span>
+                </div>
+                <h3 class="mt-1.5 text-xl font-bold tracking-tight text-forest sm:text-2xl dark:text-cream">
+                  High-Concurrency Reservation Engine
+                </h3>
+              </div>
+
+              <!-- Tech Stack Monospace Tags -->
+              <ul class="flex flex-wrap gap-1.5 lg:max-w-md lg:justify-end" aria-label="Tech stack for High-Concurrency Reservation Engine">
+                <li class="rounded-md border border-olive/30 bg-cream px-2.5 py-1 font-mono text-xs font-medium text-forest dark:border-ochre/30 dark:bg-forest dark:text-cream">Python</li>
+                <li class="rounded-md border border-olive/30 bg-cream px-2.5 py-1 font-mono text-xs font-medium text-forest dark:border-ochre/30 dark:bg-forest dark:text-cream">FastAPI</li>
+                <li class="rounded-md border border-olive/30 bg-cream px-2.5 py-1 font-mono text-xs font-medium text-forest dark:border-ochre/30 dark:bg-forest dark:text-cream">PostgreSQL</li>
+                <li class="rounded-md border border-olive/30 bg-cream px-2.5 py-1 font-mono text-xs font-medium text-forest dark:border-ochre/30 dark:bg-forest dark:text-cream">Redis</li>
+                <li class="rounded-md border border-olive/30 bg-cream px-2.5 py-1 font-mono text-xs font-medium text-forest dark:border-ochre/30 dark:bg-forest dark:text-cream">Docker</li>
+                <li class="rounded-md border border-olive/30 bg-cream px-2.5 py-1 font-mono text-xs font-medium text-forest dark:border-ochre/30 dark:bg-forest dark:text-cream">pytest</li>
+                <li class="rounded-md border border-olive/30 bg-cream px-2.5 py-1 font-mono text-xs font-medium text-forest dark:border-ochre/30 dark:bg-forest dark:text-cream">k6</li>
+              </ul>
+            </div>
+
+            <!-- Key Metrics Callout Strip -->
+            <div class="mt-6 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-4" aria-label="Key benchmark metrics">
+              <div class="rounded-xl border border-ochre/60 bg-ochre/20 px-4 py-3 dark:border-ochre/35 dark:bg-ochre/10">
+                <p class="font-mono text-sm font-semibold text-forest dark:text-ochre">~1,900 req/s</p>
+                <p class="mt-0.5 text-xs text-olive dark:text-cream/75">Throughput</p>
+              </div>
+              <div class="rounded-xl border border-ochre/60 bg-ochre/20 px-4 py-3 dark:border-ochre/35 dark:bg-ochre/10">
+                <p class="font-mono text-sm font-semibold text-forest dark:text-ochre">80 ms p95 latency</p>
+                <p class="mt-0.5 text-xs text-olive dark:text-cream/75">Under Peak Load</p>
+              </div>
+              <div class="rounded-xl border border-ochre/60 bg-ochre/20 px-4 py-3 dark:border-ochre/35 dark:bg-ochre/10">
+                <p class="font-mono text-sm font-semibold text-forest dark:text-ochre">1,000 concurrent requests</p>
+                <p class="mt-0.5 text-xs text-olive dark:text-cream/75">k6 Burst Test</p>
+              </div>
+              <div class="rounded-xl border border-rust/45 bg-rust/10 px-4 py-3 dark:border-ochre/45 dark:bg-rust/20">
+                <p class="font-mono text-sm font-semibold text-forest dark:text-cream">0 overselling (20/20 seats)</p>
+                <p class="mt-0.5 text-xs text-rust dark:text-ochre">Strict Integrity</p>
+              </div>
+            </div>
+
+            <!-- Case Study Body: Summary + Architecture Diagram -->
+            <div class="mt-7 grid grid-cols-1 gap-7 xl:grid-cols-12 xl:items-start xl:gap-8">
+              <!-- Problem & Architecture Summary -->
+              <div class="xl:col-span-5">
+                <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-olive dark:text-ochre">Problem & Architecture Summary</h4>
+                <ul class="mt-3.5 space-y-3 text-sm leading-relaxed text-forest/90 sm:text-[15px] dark:text-cream/85">
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-rust dark:bg-ochre" aria-hidden="true"></span>
+                    <span>Designed a concurrency-safe reservation API and eliminated overselling race conditions using atomic Redis Lua scripts and PostgreSQL transactions.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-rust dark:bg-ochre" aria-hidden="true"></span>
+                    <span>Handled 1,000 concurrent requests while maintaining strict inventory integrity (selling exactly 20 of 20 available seats).</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-rust dark:bg-ochre" aria-hidden="true"></span>
+                    <span>Implemented idempotency keys to prevent duplicate orders and asynchronous integration tests using <code class="rounded bg-olive/10 px-1.5 py-0.5 font-mono text-xs dark:bg-olive/35">pytest</code> and <code class="rounded bg-olive/10 px-1.5 py-0.5 font-mono text-xs dark:bg-olive/35">httpx</code>.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Visual Proof Slot: Bespoke Inline SVG Architecture Diagram -->
+              <div class="xl:col-span-7 rounded-xl border border-olive/25 p-3.5 sm:p-4 dark:border-ochre/25" style="background-color: var(--svg-canvas);">
+                <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-olive dark:text-ochre">
+                    System Flow & k6 Load Verification
+                  </span>
+                  <span class="font-mono text-[11px] text-olive dark:text-cream/70">
+                    Atomic Lua Guard + ACID Persistence
+                  </span>
+                </div>
+
+                <svg viewBox="0 0 760 250" class="h-auto w-full" role="img" aria-label="Architecture diagram for High-Concurrency Reservation Engine: k6 Load of 1,000 VUs flows into FastAPI API with Idempotency Check, then Redis Atomic Lua Script decrementing seats 20 to 0, then PostgreSQL Transaction Commit, alongside k6 benchmark metrics of ~1,900 req/s, 80 ms p95 latency, and 0 oversold.">
+                  <defs>
+                    <marker id="arrow-res" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-arrow)" />
+                    </marker>
+                  </defs>
+
+                  <!-- Step 1: k6 Load -->
+                  <rect x="12" y="24" width="144" height="86" rx="10" fill="var(--svg-box-fill)" stroke="var(--svg-box-stroke)" stroke-width="1.5" />
+                  <text x="84" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="var(--svg-text-accent)">k6 Load</text>
+                  <text x="84" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--svg-text-main)">1,000 VUs</text>
+                  <text x="84" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--svg-text-sub)">Concurrent Burst</text>
+
+                  <!-- Arrow 1 -> 2 -->
+                  <line x1="156" y1="67" x2="192" y2="67" stroke="var(--svg-arrow)" stroke-width="1.6" marker-end="url(#arrow-res)" />
+
+                  <!-- Step 2: FastAPI API -->
+                  <rect x="196" y="24" width="166" height="86" rx="10" fill="var(--svg-box-fill)" stroke="var(--svg-box-stroke)" stroke-width="1.5" />
+                  <text x="279" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="var(--svg-text-accent)">FastAPI API</text>
+                  <text x="279" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--svg-text-main)">Idempotency Check</text>
+                  <text x="279" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--svg-text-sub)">Dedup Retry Guard</text>
+
+                  <!-- Arrow 2 -> 3 -->
+                  <line x1="362" y1="67" x2="398" y2="67" stroke="var(--svg-arrow)" stroke-width="1.6" marker-end="url(#arrow-res)" />
+
+                  <!-- Step 3: Redis Atomic Lua Script (Highlighted Core) -->
+                  <rect x="402" y="20" width="174" height="94" rx="10" fill="var(--svg-box-highlight)" stroke="var(--svg-highlight-stroke)" stroke-width="2" />
+                  <text x="489" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="var(--svg-text-accent)">Redis Lua Script</text>
+                  <text x="489" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--svg-text-main)">Atomic Decrement</text>
+                  <text x="489" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="var(--svg-text-main)">Seats: 20 → 0</text>
+                  <text x="489" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--svg-text-sub)">Single-Threaded Lock-Free</text>
+
+                  <!-- Arrow 3 -> 4 -->
+                  <line x1="576" y1="67" x2="610" y2="67" stroke="var(--svg-arrow)" stroke-width="1.6" marker-end="url(#arrow-res)" />
+
+                  <!-- Step 4: PostgreSQL Commit -->
+                  <rect x="614" y="24" width="134" height="86" rx="10" fill="var(--svg-box-fill)" stroke="var(--svg-box-stroke)" stroke-width="1.5" />
+                  <text x="681" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="var(--svg-text-accent)">PostgreSQL</text>
+                  <text x="681" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--svg-text-main)">Tx Commit</text>
+                  <text x="681" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--svg-text-sub)">Durable Order Row</text>
+
+                  <!-- Bottom Panel: k6 Benchmark Bar Readout -->
+                  <rect x="12" y="138" width="736" height="96" rx="10" fill="var(--svg-box-fill)" stroke="var(--svg-container-stroke)" stroke-width="1.25" stroke-dasharray="4 3" />
+                  <text x="30" y="160" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="var(--svg-text-sub)">k6 BENCHMARK READOUT · 1,000 CONCURRENT REQUESTS</text>
+
+                  <!-- Metric 1 Bar -->
+                  <text x="30" y="186" font-family="Inter, sans-serif" font-size="11" fill="var(--svg-text-sub)">Throughput</text>
+                  <text x="236" y="186" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="var(--svg-text-main)">~1,900 req/s</text>
+                  <rect x="30" y="196" width="206" height="8" rx="4" fill="var(--svg-bar-track)" />
+                  <rect x="30" y="196" width="188" height="8" rx="4" fill="var(--svg-bar-fill)" />
+
+                  <!-- Metric 2 Bar -->
+                  <text x="274" y="186" font-family="Inter, sans-serif" font-size="11" fill="var(--svg-text-sub)">p95 Latency</text>
+                  <text x="480" y="186" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="var(--svg-text-main)">80 ms p95</text>
+                  <rect x="274" y="196" width="206" height="8" rx="4" fill="var(--svg-bar-track)" />
+                  <rect x="274" y="196" width="52" height="8" rx="4" fill="var(--svg-bar-accent)" />
+                  <text x="274" y="220" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--svg-text-sub)">Sub-100ms tail under burst</text>
+
+                  <!-- Metric 3 Bar -->
+                  <text x="518" y="186" font-family="Inter, sans-serif" font-size="11" fill="var(--svg-text-sub)">Overselling</text>
+                  <text x="726" y="186" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="var(--svg-text-accent)">0 oversold</text>
+                  <rect x="518" y="196" width="208" height="8" rx="4" fill="var(--svg-bar-track)" />
+                  <rect x="518" y="196" width="208" height="8" rx="4" fill="var(--svg-bar-fill)" />
+                  <text x="518" y="220" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--svg-text-sub)">Exact inventory: 20/20 seats</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Action Buttons & Free-Tier Tooltip Note -->
+            <div class="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-olive/20 pt-5 dark:border-ochre/20">
+              <div class="flex flex-wrap items-center gap-3">
+                <a href="https://github.com/IFO45/Reservation-Engine" target="_blank" rel="noopener noreferrer" data-placeholder-label="Reservation Engine GitHub Repo" class="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-olive/40 bg-cream px-4 py-2 text-sm font-semibold text-forest transition-colors duration-200 hover:border-rust hover:text-rust dark:border-ochre/35 dark:bg-forest dark:text-cream dark:hover:border-ochre dark:hover:text-ochre">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                  <span>GitHub Repo</span>
+                </a>
+
+                <a href="https://reservation-engine.onrender.com/demo" target="_blank" rel="noopener noreferrer" data-placeholder-label="Reservation Engine Live Demo" title="Hosted on free tier — may take ~20s to wake" class="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-transparent bg-forest px-4 py-2 text-sm font-semibold text-cream transition-colors duration-200 hover:bg-rust dark:bg-ochre dark:text-forest dark:hover:bg-cream">
+                  <span>Live Demo</span>
+                  <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                </a>
+              </div>
+
+              <p class="inline-flex items-center gap-1.5 font-mono text-xs text-olive dark:text-cream/70">
+                <svg class="h-3.5 w-3.5 shrink-0 text-rust dark:text-ochre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <span>Hosted on free tier — may take ~20s to wake</span>
+              </p>
+            </div>
+          </article>
+
+          <!-- ============================================================= -->
+          <!-- PROJECT 2: JOBMATCH AI                                        -->
+          <!-- ============================================================= -->
+          <article class="surface-card rounded-2xl border p-6 transition-colors duration-200 hover:border-olive/45 sm:p-8 lg:p-10 dark:hover:border-ochre/40">
+            <!-- Header Row: Title & Tech Stack -->
+            <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+              <div>
+                <div class="flex items-center gap-2 font-mono text-xs font-medium text-rust dark:text-ochre">
+                  <span>CASE STUDY 02</span>
+                  <span aria-hidden="true">·</span>
+                  <span>ML MICROSERVICES</span>
+                </div>
+                <h3 class="mt-1.5 text-xl font-bold tracking-tight text-forest sm:text-2xl dark:text-cream">
+                  JobMatch AI — AI-Based Job Recommendation System
+                </h3>
+              </div>
+
+              <!-- Tech Stack Monospace Tags -->
+              <ul class="flex flex-wrap gap-1.5 lg:max-w-md lg:justify-end" aria-label="Tech stack for JobMatch AI">
+                <li class="rounded-md border border-olive/30 bg-cream px-2.5 py-1 font-mono text-xs font-medium text-forest dark:border-ochre/30 dark:bg-forest dark:text-cream">Python</li>
+                <li class="rounded-md border border-olive/30 bg-cream px-2.5 py-1 font-mono text-xs font-medium text-forest dark:border-ochre/30 dark:bg-forest dark:text-cream">Django</li>
+                <li class="rounded-md border border-olive/30 bg-cream px-2.5 py-1 font-mono text-xs font-medium text-forest dark:border-ochre/30 dark:bg-forest dark:text-cream">Flask</li>
+                <li class="rounded-md border border-olive/30 bg-cream px-2.5 py-1 font-mono text-xs font-medium text-forest dark:border-ochre/30 dark:bg-forest dark:text-cream">REST APIs</li>
+                <li class="rounded-md border border-olive/30 bg-cream px-2.5 py-1 font-mono text-xs font-medium text-forest dark:border-ochre/30 dark:bg-forest dark:text-cream">scikit-learn</li>
+                <li class="rounded-md border border-olive/30 bg-cream px-2.5 py-1 font-mono text-xs font-medium text-forest dark:border-ochre/30 dark:bg-forest dark:text-cream">Docker</li>
+                <li class="rounded-md border border-olive/30 bg-cream px-2.5 py-1 font-mono text-xs font-medium text-forest dark:border-ochre/30 dark:bg-forest dark:text-cream">Render</li>
+              </ul>
+            </div>
+
+            <!-- Key Architecture Highlights Callout Strip -->
+            <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label="Key architectural highlights">
+              <div class="rounded-xl border border-ochre/60 bg-ochre/20 px-4 py-3 dark:border-ochre/35 dark:bg-ochre/10">
+                <p class="font-mono text-sm font-semibold text-forest dark:text-ochre">Microservices Architecture</p>
+                <p class="mt-0.5 text-xs text-olive dark:text-cream/75">Decoupled Django + Flask ML</p>
+              </div>
+              <div class="rounded-xl border border-rust/45 bg-rust/10 px-4 py-3 dark:border-ochre/45 dark:bg-rust/20">
+                <p class="font-mono text-sm font-semibold text-forest dark:text-cream">Timeout & Fallback Resilience</p>
+                <p class="mt-0.5 text-xs text-rust dark:text-ochre">Graceful Fault Tolerance</p>
+              </div>
+              <div class="rounded-xl border border-ochre/60 bg-ochre/20 px-4 py-3 dark:border-ochre/35 dark:bg-ochre/10">
+                <p class="font-mono text-sm font-semibold text-forest dark:text-ochre">Docker Compose</p>
+                <p class="mt-0.5 text-xs text-olive dark:text-cream/75">Containerized & Deployed on Render</p>
+              </div>
+            </div>
+
+            <!-- Case Study Body: Summary + Architecture Diagram -->
+            <div class="mt-7 grid grid-cols-1 gap-7 xl:grid-cols-12 xl:items-start xl:gap-8">
+              <!-- Problem & Architecture Summary -->
+              <div class="xl:col-span-5">
+                <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-olive dark:text-ochre">Problem & Architecture Summary</h4>
+                <ul class="mt-3.5 space-y-3 text-sm leading-relaxed text-forest/90 sm:text-[15px] dark:text-cream/85">
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-rust dark:bg-ochre" aria-hidden="true"></span>
+                    <span>Built a job recommendation platform pairing a Django backend with a standalone Flask ML microservice communicating via REST APIs.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-rust dark:bg-ochre" aria-hidden="true"></span>
+                    <span>Implemented job matching and scoring endpoints with timeout handling and automatic fallback mechanisms for fault tolerance.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-rust dark:bg-ochre" aria-hidden="true"></span>
+                    <span>Developed resume parsing, job-description matching, skill-gap analysis, match-score breakdowns, and match history.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-rust dark:bg-ochre" aria-hidden="true"></span>
+                    <span>Added automated tests, caching, Docker Compose containerization, and deployed on Render.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Visual Proof Slot: Bespoke Inline SVG Microservices Architecture Diagram -->
+              <div class="xl:col-span-7 rounded-xl border border-olive/25 p-3.5 sm:p-4 dark:border-ochre/25" style="background-color: var(--svg-canvas);">
+                <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-olive dark:text-ochre">
+                    Microservices & Resilience Architecture
+                  </span>
+                  <span class="font-mono text-[11px] text-olive dark:text-cream/70">
+                    Django Backend ↔ Flask ML Service + Fallback Path
+                  </span>
+                </div>
+
+                <svg viewBox="0 0 760 272" class="h-auto w-full" role="img" aria-label="Architecture diagram for JobMatch AI: Client connects to Django Web and API Service inside a Docker Compose and Render deployment boundary, which calls a Flask ML Microservice via REST with a Timeout Guard, plus a dashed Timeout or Error fallback path to Local Fallback Scoring.">
+                  <defs>
+                    <marker id="arrow-jm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-arrow)" />
+                    </marker>
+                    <marker id="arrow-jm-fb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-highlight-stroke)" />
+                    </marker>
+                  </defs>
+
+                  <!-- Docker Compose / Render Deployment Container -->
+                  <rect x="154" y="14" width="594" height="244" rx="12" fill="none" stroke="var(--svg-container-stroke)" stroke-width="1.5" stroke-dasharray="6 4" />
+                  <rect x="526" y="6" width="206" height="20" rx="5" fill="var(--svg-box-fill)" stroke="var(--svg-container-stroke)" stroke-width="1" />
+                  <text x="629" y="19.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="var(--svg-text-sub)">DOCKER COMPOSE · RENDER</text>
+
+                  <!-- Box 1: Client -->
+                  <rect x="12" y="64" width="106" height="84" rx="10" fill="var(--svg-box-fill)" stroke="var(--svg-box-stroke)" stroke-width="1.5" />
+                  <text x="65" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="var(--svg-text-accent)">Client</text>
+                  <text x="65" y="111" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="var(--svg-text-main)">Web Browser</text>
+                  <text x="65" y="130" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--svg-text-sub)">Resume + JD</text>
+
+                  <!-- Arrow Client -> Django -->
+                  <line x1="118" y1="106" x2="174" y2="106" stroke="var(--svg-arrow)" stroke-width="1.6" marker-end="url(#arrow-jm)" />
+
+                  <!-- Box 2: Django Web & API Service -->
+                  <rect x="178" y="46" width="212" height="120" rx="10" fill="var(--svg-box-fill)" stroke="var(--svg-box-stroke)" stroke-width="1.5" />
+                  <text x="284" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="var(--svg-text-accent)">Django Web & API</text>
+                  <line x1="196" y1="80" x2="372" y2="80" stroke="var(--svg-container-stroke)" stroke-width="1" />
+                  <text x="196" y="100" font-family="Inter, sans-serif" font-size="11" fill="var(--svg-text-main)">• Resume Parser & Skill Gap</text>
+                  <text x="196" y="120" font-family="Inter, sans-serif" font-size="11" fill="var(--svg-text-main)">• Response Cache Layer</text>
+                  <text x="196" y="140" font-family="Inter, sans-serif" font-size="11" fill="var(--svg-text-main)">• Match History & Breakdown</text>
+
+                  <!-- Primary REST Call Arrow: Django -> Flask -->
+                  <line x1="390" y1="92" x2="508" y2="92" stroke="var(--svg-arrow)" stroke-width="1.6" marker-end="url(#arrow-jm)" />
+                  <text x="449" y="82" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="var(--svg-text-main)">REST Call</text>
+                  <text x="449" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--svg-text-sub)">Timeout Guard</text>
+
+                  <!-- Box 3: Flask ML Microservice -->
+                  <rect x="512" y="46" width="216" height="120" rx="10" fill="var(--svg-box-highlight)" stroke="var(--svg-highlight-stroke)" stroke-width="2" />
+                  <text x="620" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="var(--svg-text-accent)">Flask ML Microservice</text>
+                  <line x1="530" y1="80" x2="710" y2="80" stroke="var(--svg-highlight-stroke)" stroke-opacity="0.45" stroke-width="1" />
+                  <text x="530" y="100" font-family="Inter, sans-serif" font-size="11" fill="var(--svg-text-main)">• TF-IDF / LSA Vectorization</text>
+                  <text x="530" y="120" font-family="Inter, sans-serif" font-size="11" fill="var(--svg-text-main)">• scikit-learn Similarity</text>
+                  <text x="530" y="140" font-family="Inter, sans-serif" font-size="11" fill="var(--svg-text-main)">• Isolated Scoring Endpoint</text>
+
+                  <!-- Dashed Resilience Fallback Path -->
+                  <path d="M 449 116 L 449 188" fill="none" stroke="var(--svg-highlight-stroke)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-jm-fb)" />
+
+                  <!-- Fallback Box -->
+                  <rect x="292" y="192" width="314" height="50" rx="9" fill="var(--svg-box-highlight)" stroke="var(--svg-highlight-stroke)" stroke-width="1.5" stroke-dasharray="5 3" />
+                  <text x="449" y="213" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="var(--svg-text-accent)">Timeout / Error → Local Fallback Scoring</text>
+                  <text x="449" y="230" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="var(--svg-text-sub)">Keeps recommendations responsive during cold starts</text>
+
+                  <!-- Return arrow from Fallback back to Django -->
+                  <path d="M 292 217 L 236 217 L 236 170" fill="none" stroke="var(--svg-highlight-stroke)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-jm-fb)" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Action Buttons & Free-Tier Tooltip Note -->
+            <div class="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-olive/20 pt-5 dark:border-ochre/20">
+              <div class="flex flex-wrap items-center gap-3">
+                <a href="https://github.com/IFO45/JobMatch-AI" target="_blank" rel="noopener noreferrer" data-placeholder-label="JobMatch AI GitHub Repo" class="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-olive/40 bg-cream px-4 py-2 text-sm font-semibold text-forest transition-colors duration-200 hover:border-rust hover:text-rust dark:border-ochre/35 dark:bg-forest dark:text-cream dark:hover:border-ochre dark:hover:text-ochre">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                  <span>GitHub Repo</span>
+                </a>
+
+                <a href="https://jobmatch-ai-yq0q.onrender.com/" target="_blank" rel="noopener noreferrer" data-placeholder-label="JobMatch AI Live Demo" title="Hosted on free tier — may take ~20s to wake" class="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-transparent bg-forest px-4 py-2 text-sm font-semibold text-cream transition-colors duration-200 hover:bg-rust dark:bg-ochre dark:text-forest dark:hover:bg-cream">
+                  <span>Live Demo</span>
+                  <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                </a>
+              </div>
+
+              <p class="inline-flex items-center gap-1.5 font-mono text-xs text-olive dark:text-cream/70">
+                <svg class="h-3.5 w-3.5 shrink-0 text-rust dark:text-ochre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <span>Hosted on free tier — may take ~20s to wake</span>
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. TECHNICAL SKILLS (#skills) — SCANNABLE BADGE GROUPS              -->
+    <!-- =================================================================== -->
+    <section id="skills" class="scroll-mt-[4.5rem] border-t border-olive/20 py-20 sm:py-24 dark:border-ochre/20">
+      <div class="site-container px-5 sm:px-8 lg:px-12">
+        <div class="mb-10">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-olive dark:text-ochre">02 / Technical Skills</p>
+          <h2 class="mt-2.5 text-2xl font-bold tracking-tight text-forest sm:text-3xl lg:text-4xl dark:text-cream">
+            Core Stack & Engineering Foundations
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Group 1: Languages -->
+          <div class="surface-card rounded-xl border p-6">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-rust dark:text-ochre">Languages</h3>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">Python</li>
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">SQL</li>
+            </ul>
+          </div>
+
+          <!-- Group 2: Backend & APIs -->
+          <div class="surface-card rounded-xl border p-6">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-rust dark:text-ochre">Backend & APIs</h3>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">FastAPI</li>
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">Django</li>
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">Django REST Framework</li>
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">Flask</li>
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">REST APIs</li>
+            </ul>
+          </div>
+
+          <!-- Group 3: Databases & Caching -->
+          <div class="surface-card rounded-xl border p-6">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-rust dark:text-ochre">Databases & Caching</h3>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">PostgreSQL</li>
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">Redis</li>
+            </ul>
+          </div>
+
+          <!-- Group 4: Machine Learning & NLP -->
+          <div class="surface-card rounded-xl border p-6">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-rust dark:text-ochre">Machine Learning & NLP</h3>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">scikit-learn</li>
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">TF-IDF</li>
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">LSA</li>
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">Recommendation Systems</li>
+            </ul>
+          </div>
+
+          <!-- Group 5: DevOps & Testing -->
+          <div class="surface-card rounded-xl border p-6">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-rust dark:text-ochre">DevOps & Testing</h3>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">Docker</li>
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">Docker Compose</li>
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">GitHub Actions</li>
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">Git</li>
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">pytest</li>
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">httpx</li>
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">k6</li>
+            </ul>
+          </div>
+
+          <!-- Group 6: Core CS -->
+          <div class="surface-card rounded-xl border p-6">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-rust dark:text-ochre">Core CS</h3>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">Data Structures & Algorithms</li>
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">OOP</li>
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">DBMS</li>
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">Microservices</li>
+              <li class="rounded-lg border border-olive/25 bg-cream px-3 py-1.5 font-mono text-xs font-medium text-forest dark:border-ochre/25 dark:bg-forest dark:text-cream">API Design</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. ENGINEERING NOTES (#notes) — MINI WRITE-UPS WITH MODAL           -->
+    <!-- =================================================================== -->
+    <section id="notes" class="scroll-mt-[4.5rem] border-t border-olive/20 py-20 sm:py-24 dark:border-ochre/20">
+      <div class="site-container px-5 sm:px-8 lg:px-12">
+        <div class="mb-10">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-olive dark:text-ochre">03 / Engineering Notes</p>
+          <h2 class="mt-2.5 text-2xl font-bold tracking-tight text-forest sm:text-3xl lg:text-4xl dark:text-cream">
+            Architecture & System Design Write-Ups
+          </h2>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-olive sm:text-base dark:text-cream/75">
+            Concise design breakdowns of concurrency control and microservice resilience from my projects.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <!-- Note Card 1 -->
+          <button type="button" data-note-id="redis-lua" class="note-trigger surface-card group flex flex-col justify-between rounded-2xl border p-6 text-left transition-colors duration-200 hover:border-rust sm:p-7 dark:hover:border-ochre">
+            <div>
+              <div class="flex items-center justify-between gap-2 font-mono text-xs text-olive dark:text-ochre">
+                <span>NOTE 01 · CONCURRENCY</span>
+                <span class="rounded-md bg-ochre/25 px-2 py-0.5 text-[11px] font-medium text-forest dark:bg-ochre/15 dark:text-ochre">3 min read</span>
+              </div>
+              <h3 class="mt-3.5 text-lg font-semibold leading-snug text-forest transition-colors group-hover:text-rust dark:text-cream dark:group-hover:text-ochre">
+                Eliminating Overselling Race Conditions with Atomic Redis Lua Scripts & PostgreSQL Transactions
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-olive dark:text-cream/75">
+                How atomic Lua execution, idempotency keys, and transactional persistence prevent double-booking when 1,000 concurrent requests compete for 20 seats.
+              </p>
+            </div>
+            <div class="mt-6 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-rust dark:text-ochre">
+              <span>Read write-up</span>
+              <svg class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </div>
+          </button>
+
+          <!-- Note Card 2 -->
+          <button type="button" data-note-id="django-flask-resilience" class="note-trigger surface-card group flex flex-col justify-between rounded-2xl border p-6 text-left transition-colors duration-200 hover:border-rust sm:p-7 dark:hover:border-ochre">
+            <div>
+              <div class="flex items-center justify-between gap-2 font-mono text-xs text-olive dark:text-ochre">
+                <span>NOTE 02 · MICROSERVICES</span>
+                <span class="rounded-md bg-ochre/25 px-2 py-0.5 text-[11px] font-medium text-forest dark:bg-ochre/15 dark:text-ochre">3 min read</span>
+              </div>
+              <h3 class="mt-3.5 text-lg font-semibold leading-snug text-forest transition-colors group-hover:text-rust dark:text-cream dark:group-hover:text-ochre">
+                Designing Timeout & Fallback Resilience Between Django and a Flask ML Microservice
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-olive dark:text-cream/75">
+                Decoupling ML inference into a standalone Flask service while protecting Django workers through explicit timeouts, caching, and graceful fallback scoring.
+              </p>
+            </div>
+            <div class="mt-6 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-rust dark:text-ochre">
+              <span>Read write-up</span>
+              <svg class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. EDUCATION & CERTIFICATIONS (#education)                          -->
+    <!-- =================================================================== -->
+    <section id="education" class="scroll-mt-[4.5rem] border-t border-olive/20 py-20 sm:py-24 dark:border-ochre/20">
+      <div class="site-container px-5 sm:px-8 lg:px-12">
+        <div class="mb-10">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-olive dark:text-ochre">04 / Education & Credentials</p>
+          <h2 class="mt-2.5 text-2xl font-bold tracking-tight text-forest sm:text-3xl lg:text-4xl dark:text-cream">
+            Education & Certifications
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <!-- Education Column -->
+          <div class="surface-card rounded-2xl border p-6 sm:p-8">
+            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-rust dark:text-ochre">Education</p>
+            <h3 class="mt-3 text-lg font-bold text-forest sm:text-xl dark:text-cream">
+              Bachelor of Technology in Computer Science and Engineering
+            </h3>
+            <p class="mt-1.5 text-sm font-medium text-olive dark:text-cream/80">Parul University</p>
+
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-lg border border-olive/30 bg-cream px-3 py-1 font-mono text-xs font-medium text-forest dark:border-ochre/30 dark:bg-forest dark:text-cream">Expected July 2027</span>
+              <span class="rounded-lg border border-ochre/60 bg-ochre/20 px-3 py-1 font-mono text-xs font-semibold text-forest dark:border-ochre/40 dark:bg-ochre/15 dark:text-ochre">CGPA: 7.62 (No backlogs)</span>
+            </div>
+
+            <div class="mt-6 border-t border-olive/20 pt-5 dark:border-ochre/20">
+              <p class="font-mono text-xs font-semibold uppercase tracking-wider text-olive dark:text-cream/70">Relevant Coursework</p>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                <li class="rounded-md bg-olive/10 px-2.5 py-1 text-xs font-medium text-forest dark:bg-olive/35 dark:text-cream">Data Structures & Algorithms</li>
+                <li class="rounded-md bg-olive/10 px-2.5 py-1 text-xs font-medium text-forest dark:bg-olive/35 dark:text-cream">DBMS</li>
+                <li class="rounded-md bg-olive/10 px-2.5 py-1 text-xs font-medium text-forest dark:bg-olive/35 dark:text-cream">Operating Systems</li>
+                <li class="rounded-md bg-olive/10 px-2.5 py-1 text-xs font-medium text-forest dark:bg-olive/35 dark:text-cream">Computer Networks</li>
+                <li class="rounded-md bg-olive/10 px-2.5 py-1 text-xs font-medium text-forest dark:bg-olive/35 dark:text-cream">OOP</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Certifications Column -->
+          <div class="surface-card rounded-2xl border p-6 sm:p-8">
+            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-rust dark:text-ochre">Certifications</p>
+            <ul class="mt-4 divide-y divide-olive/20 dark:divide-ochre/20">
+              <li class="pb-4">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="text-sm font-semibold text-forest sm:text-base dark:text-cream">
+                    NPTEL Elite: Introduction to Internet of Things (IoT)
+                  </h3>
+                  <span class="font-mono text-xs text-olive dark:text-cream/70">Oct 2026</span>
+                </div>
+                <p class="mt-1 font-mono text-xs font-medium text-rust dark:text-ochre">
+                  90% score, Top 5% topper
+                </p>
+              </li>
+
+              <li class="py-4">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="text-sm font-semibold text-forest sm:text-base dark:text-cream">
+                    AWS Academy Cloud Foundations
+                  </h3>
+                  <span class="font-mono text-xs text-olive dark:text-cream/70">Sep 2025</span>
+                </div>
+                <p class="mt-1 text-xs text-olive dark:text-cream/75">
+                  AWS Academy Graduate
+                </p>
+              </li>
+
+              <li class="pt-4">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="text-sm font-semibold text-forest sm:text-base dark:text-cream">
+                    Artificial Intelligence Fundamentals
+                  </h3>
+                  <span class="font-mono text-xs text-olive dark:text-cream/70">Sep 2025</span>
+                </div>
+                <p class="mt-1 text-xs text-olive dark:text-cream/75">
+                  IBM SkillsBuild
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. CONTACT SECTION (#contact)                                       -->
+    <!-- =================================================================== -->
+    <section id="contact" class="scroll-mt-[4.5rem] border-t border-olive/20 py-20 sm:py-24 dark:border-ochre/20">
+      <div class="site-container px-5 sm:px-8 lg:px-12">
+        <div class="surface-elevated rounded-2xl border p-6 sm:p-10 lg:p-12">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-olive dark:text-ochre">05 / Contact</p>
+          <h2 class="mt-2.5 max-w-2xl text-2xl font-bold tracking-tight text-forest sm:text-3xl lg:text-4xl dark:text-cream">
+            Looking for a backend / Python engineer ? Let’s connect.
+          </h2>
+
+          <!-- One-Click Copy Email Button & Direct Links -->
+          <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+            <button id="copy-email-btn" type="button" data-email="kartikbhole837@gmail.com" class="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl border border-transparent bg-forest px-5 py-3 font-mono text-sm font-semibold text-cream transition-colors duration-200 hover:bg-rust dark:bg-ochre dark:text-forest dark:hover:bg-cream">
+              <!-- Copy Icon -->
+              <svg id="copy-icon-default" class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <!-- Check Icon -->
+              <svg id="copy-icon-done" class="hidden h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span id="copy-email-label" class="truncate">kartikbhole837@gmail.com</span>
+              <span id="copy-status-pill" class="shrink-0 rounded-md bg-cream/20 px-2 py-0.5 text-[11px] font-medium dark:bg-forest/15">Copy</span>
+            </button>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="https://github.com/IFO45" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-olive/35 bg-cream px-5 py-3 text-sm font-semibold text-forest transition-colors duration-200 hover:border-rust hover:text-rust dark:border-ochre/35 dark:bg-forest dark:text-cream dark:hover:border-ochre dark:hover:text-ochre">
+                <span>GitHub</span>
+              </a>
+
+              <a href="https://www.linkedin.com/in/kartikbhole/" target="_blank" rel="noopener noreferrer" data-placeholder-label="LinkedIn URL" class="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-olive/35 bg-cream px-5 py-3 text-sm font-semibold text-forest transition-colors duration-200 hover:border-rust hover:text-rust dark:border-ochre/35 dark:bg-forest dark:text-cream dark:hover:border-ochre dark:hover:text-ochre">
+                <span>LinkedIn</span>
+              </a>
+
+              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-olive/35 bg-cream px-5 py-3 text-sm font-semibold text-forest transition-colors duration-200 hover:border-rust hover:text-rust dark:border-ochre/35 dark:bg-forest dark:text-cream dark:hover:border-ochre dark:hover:text-ochre">
+                <span>Resume PDF</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Accessible Screen-Reader Live Region for Copy Confirmation -->
+          <span id="copy-live-region" class="sr-only" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- FOOTER                                                              -->
+  <!-- =================================================================== -->
+  <footer class="border-t border-olive/20 py-8 dark:border-ochre/20">
+    <div class="site-container flex flex-col items-center justify-between gap-2 px-5 text-xs text-olive sm:flex-row sm:px-8 lg:px-12 dark:text-cream/70">
+      <p>© 2026 Kartik Bhole. Built with semantic HTML, Tailwind CSS, and vanilla JavaScript.</p>
+      <p class="font-mono">Vadodara, India</p>
+    </div>
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- ACCESSIBLE ENGINEERING NOTES MODAL                                  -->
+  <!-- =================================================================== -->
+  <div id="note-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="note-modal-title">
+    <!-- Backdrop -->
+    <div id="note-modal-backdrop" class="fixed inset-0 bg-forest/70 backdrop-blur-sm"></div>
+
+    <!-- Modal Panel -->
+    <div class="relative z-10 max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-olive/35 bg-cream p-6 shadow-2xl sm:p-8 dark:border-ochre/35 dark:bg-forest">
+      <div class="flex items-start justify-between gap-4 border-b border-olive/20 pb-4 dark:border-ochre/20">
+        <div>
+          <p id="note-modal-kicker" class="font-mono text-xs font-semibold uppercase tracking-wider text-rust dark:text-ochre"></p>
+          <h3 id="note-modal-title" class="mt-1.5 text-lg font-bold leading-snug text-forest sm:text-xl dark:text-cream"></h3>
+        </div>
+
+        <button id="note-modal-close" type="button" aria-label="Close engineering note" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-olive/30 text-forest transition-colors duration-200 hover:border-rust hover:text-rust dark:border-ochre/30 dark:text-cream dark:hover:border-ochre dark:hover:text-ochre">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Dynamic Write-Up Content -->
+      <div id="note-modal-body" class="mt-5 space-y-5 text-sm leading-relaxed text-forest/90 sm:text-[15px] dark:text-cream/85"></div>
+
+      <div class="mt-6 flex justify-end border-t border-olive/20 pt-4 dark:border-ochre/20">
+        <button id="note-modal-done" type="button" class="inline-flex min-h-[40px] items-center rounded-xl bg-forest px-5 py-2 text-sm font-semibold text-cream transition-colors duration-200 hover:bg-rust dark:bg-ochre dark:text-forest dark:hover:bg-cream">
+          Close Note
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Non-Intrusive Toast Notification (for Placeholder URLs / Copy Fallback) -->
+  <div id="toast-banner" role="status" aria-live="polite" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl border border-ochre/50 bg-forest px-4 py-3 text-xs font-medium text-cream shadow-lg dark:border-olive dark:bg-cream dark:text-forest"></div>
+
+  <!-- =================================================================== -->
+  <!-- VANILLA JAVASCRIPT: THEME, NAV, CLIPBOARD, NOTES MODAL              -->
+  <!-- =================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -----------------------------------------------------------------
+      // 1. Light / Dark Theme Controller
+      // -----------------------------------------------------------------
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeColorMeta = document.getElementById('theme-color-meta');
+
+      function syncThemeUI() {
+        const isDark = htmlEl.classList.contains('dark');
+        themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+        themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        if (themeColorMeta) {
+          themeColorMeta.setAttribute('content', isDark ? '#283618' : '#fefae0');
+        }
+      }
+
+      themeToggleBtn.addEventListener('click', function () {
+        const isDark = htmlEl.classList.toggle('dark');
+        try {
+          localStorage.setItem('kb-theme', isDark ? 'dark' : 'light');
+        } catch (e) {
+          // Ignore storage restrictions gracefully
+        }
+        syncThemeUI();
+      });
+
+      syncThemeUI();
+
+      // -----------------------------------------------------------------
+      // 2. Mobile & Tablet Navigation Drawer
+      // -----------------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconMenuOpen = document.getElementById('icon-menu-open');
+      const iconMenuClose = document.getElementById('icon-menu-close');
+
+      function setMobileMenu(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        iconMenuOpen.classList.toggle('hidden', open);
+        iconMenuClose.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        mobileMenuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      }
+
+      mobileMenuBtn.addEventListener('click', function () {
+        const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        setMobileMenu(!isOpen);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMobileMenu(false);
+        });
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth >= 1024 && mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
+          setMobileMenu(false);
+        }
+      });
+
+      // -----------------------------------------------------------------
+      // 3. Toast Notification Helper (Replaces alert())
+      // -----------------------------------------------------------------
+      const toastEl = document.getElementById('toast-banner');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.add('hidden');
+        }, 3200);
+      }
+
+      // Intercept #TODO_ placeholder links cleanly so recruiters/previews get clear feedback
+      document.querySelectorAll('a[href^="#TODO_"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (event) {
+          event.preventDefault();
+          const label = anchor.getAttribute('data-placeholder-label') || 'Link';
+          const placeholder = anchor.getAttribute('href');
+          showToast(label + ' placeholder (' + placeholder + ') — update href before publishing.');
+        });
+      });
+
+      // -----------------------------------------------------------------
+      // 4. One-Click Copy Email with Safe Clipboard + execCommand Fallback
+      // -----------------------------------------------------------------
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyStatusPill = document.getElementById('copy-status-pill');
+      const copyIconDefault = document.getElementById('copy-icon-default');
+      const copyIconDone = document.getElementById('copy-icon-done');
+      const copyLiveRegion = document.getElementById('copy-live-region');
+      let copyResetTimer = null;
+
+      function fallbackCopyText(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(textarea);
+        return copied;
+      }
+
+      function setCopiedFeedback() {
+        copyStatusPill.textContent = 'Copied!';
+        copyIconDefault.classList.add('hidden');
+        copyIconDone.classList.remove('hidden');
+        copyLiveRegion.textContent = 'Email address kartikbhole837@gmail.com copied to clipboard.';
+
+        if (copyResetTimer) clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(function () {
+          copyStatusPill.textContent = 'Copy';
+          copyIconDefault.classList.remove('hidden');
+          copyIconDone.classList.add('hidden');
+          copyLiveRegion.textContent = '';
+        }, 2200);
+      }
+
+      copyBtn.addEventListener('click', function () {
+        const email = copyBtn.getAttribute('data-email');
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(email).then(
+            function () {
+              setCopiedFeedback();
+            },
+            function () {
+              if (fallbackCopyText(email)) {
+                setCopiedFeedback();
+              } else {
+                showToast('Copy failed — email: ' + email);
+              }
+            }
+          );
+        } else {
+          if (fallbackCopyText(email)) {
+            setCopiedFeedback();
+          } else {
+            showToast('Copy failed — email: ' + email);
+          }
+        }
+      });
+
+      // -----------------------------------------------------------------
+      // 5. Engineering Notes Modal (Grounded Write-Ups)
+      // -----------------------------------------------------------------
+      const engineeringNotes = {
+        'redis-lua': {
+          kicker: 'Engineering Note 01 · Concurrency & Data Integrity',
+          title: 'Eliminating Overselling Race Conditions with Atomic Redis Lua Scripts & PostgreSQL Transactions',
+          sections: [
+            {
+              heading: 'Context & Problem',
+              paragraphs: [
+                'In reservation systems with limited inventory (such as 20 available seats), naive read-modify-write logic breaks immediately under burst concurrency. When 1,000 concurrent requests inspect the remaining seat count simultaneously, multiple workers read a positive balance before any commit completes, causing overselling and corrupted inventory.',
+                'Relying purely on heavyweight database locks across every incoming request can also serialize traffic prematurely and degrade tail latency during high-contention spikes.'
+              ]
+            },
+            {
+              heading: 'Design Approach',
+              bullets: [
+                'Atomic Redis Lua Gate: Moved the inventory check-and-decrement into a single Redis Lua script. Because Redis executes Lua scripts atomically on its single-threaded event loop, no two requests can interleave between reading the seat count and decrementing it from 20 down to 0.',
+                'Idempotency Keys: Accepted client-supplied idempotency keys at the FastAPI layer so retried requests return the original outcome instead of decrementing inventory twice or creating duplicate orders.',
+                'PostgreSQL Transactional Persistence: Persisted confirmed reservations inside ACID PostgreSQL transactions so durable order state remains consistent after the atomic Redis reservation succeeds.',
+                'Load & Integration Verification: Validated concurrency safety with k6 load testing at 1,000 concurrent requests (~1,900 req/s, 80 ms p95 latency, 0 overselling with exactly 20/20 seats sold) alongside asynchronous pytest and httpx integration tests.'
+              ]
+            },
+            {
+              heading: 'Key Trade-Offs',
+              paragraphs: [
+                'Coordinating Redis for atomic admission control with PostgreSQL for durable order records introduces dual-store synchronization complexity: if a PostgreSQL transaction fails after a Redis decrement, a compensating increment must restore the seat cleanly.',
+                'For high-contention inventory bursts, that explicit compensation path was a strong trade-off compared to letting 1,000 concurrent requests contend directly on a single PostgreSQL row lock.'
+              ]
+            }
+          ]
+        },
+        'django-flask-resilience': {
+          kicker: 'Engineering Note 02 · Microservices & Fault Tolerance',
+          title: 'Designing Timeout & Fallback Resilience Between Django and a Flask ML Microservice',
+          sections: [
+            {
+              heading: 'Context & Problem',
+              paragraphs: [
+                'JobMatch AI combines web workflows (resume parsing, job-description matching, skill-gap analysis, match-score breakdowns, and match history) with scikit-learn NLP scoring (TF-IDF and LSA). Running ML inference inside the same process as the main Django web application couples heavy compute dependencies with standard web serving.',
+                'Once separated into a standalone Flask ML microservice over REST APIs—and especially when deployed on free-tier hosting where idle services can take ~20s to wake—a slow or unreachable ML service can tie up Django request workers and cause cascading failures.'
+              ]
+            },
+            {
+              heading: 'Design Approach',
+              bullets: [
+                'Service Isolation via REST & Docker Compose: Isolated the scikit-learn scoring pipeline inside a dedicated Flask microservice orchestrated alongside the Django application with Docker Compose and deployed on Render.',
+                'Explicit Request Timeouts: Enforced strict HTTP timeout boundaries on Django-to-Flask scoring calls so stalled ML requests never exhaust web worker pools.',
+                'Automatic Local Fallback Scoring: Implemented a fallback mechanism inside the backend so that if the Flask ML service times out, errors, or is mid-cold-start, the platform degrades gracefully and still returns match scores and skill-gap breakdowns.',
+                'Caching & Automated Testing: Cached repeated scoring computations to reduce redundant cross-service traffic and added automated tests covering both primary microservice paths and fallback behavior.'
+              ]
+            },
+            {
+              heading: 'Key Trade-Offs',
+              paragraphs: [
+                'Splitting the application into two containerized services adds network serialization overhead, cross-service configuration, and deployment coordination compared to a single monolith.',
+                'In exchange, the ML stack stays cleanly decoupled from Django, failures remain contained behind timeout boundaries, and users receive uninterrupted responses even when the ML service is waking up.'
+              ]
+            }
+          ]
+        }
+      };
+
+      const modal = document.getElementById('note-modal');
+      const modalBackdrop = document.getElementById('note-modal-backdrop');
+      const modalKicker = document.getElementById('note-modal-kicker');
+      const modalTitle = document.getElementById('note-modal-title');
+      const modalBody = document.getElementById('note-modal-body');
+      const modalCloseBtn = document.getElementById('note-modal-close');
+      const modalDoneBtn = document.getElementById('note-modal-done');
+      let lastFocusedEl = null;
+
+      function renderNoteContent(note) {
+        modalKicker.textContent = note.kicker;
+        modalTitle.textContent = note.title;
+        modalBody.innerHTML = '';
+
+        note.sections.forEach(function (sec) {
+          const wrapper = document.createElement('section');
+
+          const h4 = document.createElement('h4');
+          h4.className = 'font-mono text-xs font-semibold uppercase tracking-wider text-olive dark:text-ochre';
+          h4.textContent = sec.heading;
+          wrapper.appendChild(h4);
+
+          if (sec.paragraphs) {
+            sec.paragraphs.forEach(function (text) {
+              const p = document.createElement('p');
+              p.className = 'mt-2.5';
+              p.textContent = text;
+              wrapper.appendChild(p);
+            });
+          }
+
+          if (sec.bullets) {
+            const ul = document.createElement('ul');
+            ul.className = 'mt-2.5 space-y-2.5';
+            sec.bullets.forEach(function (item) {
+              const li = document.createElement('li');
+              li.className = 'flex items-start gap-2.5';
+
+              const dot = document.createElement('span');
+              dot.className = 'mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-rust dark:bg-ochre';
+              dot.setAttribute('aria-hidden', 'true');
+
+              const span = document.createElement('span');
+              span.textContent = item;
+
+              li.appendChild(dot);
+              li.appendChild(span);
+              ul.appendChild(li);
+            });
+            wrapper.appendChild(ul);
+          }
+
+          modalBody.appendChild(wrapper);
+        });
+      }
+
+      function openNoteModal(noteId, triggerEl) {
+        const note = engineeringNotes[noteId];
+        if (!note) return;
+        lastFocusedEl = triggerEl || document.activeElement;
+        renderNoteContent(note);
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        modalCloseBtn.focus();
+      }
+
+      function closeNoteModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+        }
+      }
+
+      document.querySelectorAll('.note-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openNoteModal(btn.getAttribute('data-note-id'), btn);
+        });
+      });
+
+      modalCloseBtn.addEventListener('click', closeNoteModal);
+      modalDoneBtn.addEventListener('click', closeNoteModal);
+      modalBackdrop.addEventListener('click', closeNoteModal);
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          if (!modal.classList.contains('hidden')) {
+            closeNoteModal();
+          } else if (mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
+            setMobileMenu(false);
+            mobileMenuBtn.focus();
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
