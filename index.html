@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +9,7 @@
   <meta name="title" content="Kartik Bhole — Backend & Python Engineer" />
   <meta name="description" content="Portfolio of Kartik Bhole, B.Tech CSE ’27 student building concurrency-safe REST APIs, distributed backend services, and ML-powered web applications with Python, FastAPI, Django, PostgreSQL, Redis, and Docker." />
   <meta name="author" content="Kartik Bhole" />
-  <meta name="theme-color" content="#fefae0" id="theme-color-meta" />
+  <meta name="theme-color" content="#283618" id="theme-color-meta" />
 
   <!-- Open Graph / Social Meta Tags -->
   <meta property="og:type" content="website" />
@@ -30,11 +30,13 @@
     (function () {
       try {
         const stored = localStorage.getItem('kb-theme');
-        if (stored === 'dark') {
+        if (stored === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
           document.documentElement.classList.add('dark');
         }
       } catch (e) {
-        // Fallback safely to Light Theme if storage is restricted
+        // Fallback safely to Dark Theme if storage is restricted
       }
     })();
   </script>
@@ -204,7 +206,7 @@
         </a>
 
         <!-- Light / Dark Theme Toggle -->
-        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-olive/30 bg-olive/5 text-forest transition-colors duration-200 hover:border-rust hover:bg-olive/10 hover:text-rust dark:border-ochre/30 dark:bg-olive/25 dark:text-ochre dark:hover:border-ochre dark:hover:bg-olive/40 dark:hover:text-cream">
+        <button id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="true" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-olive/30 bg-olive/5 text-forest transition-colors duration-200 hover:border-rust hover:bg-olive/10 hover:text-rust dark:border-ochre/30 dark:bg-olive/25 dark:text-ochre dark:hover:border-ochre dark:hover:bg-olive/40 dark:hover:text-cream">
           <!-- Moon Icon (shown in Light Mode) -->
           <svg id="icon-moon" class="block h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
