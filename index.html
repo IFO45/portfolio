@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kartik Bhole | Python Backend Developer</title>
+  <meta name="description" content="Kartik Bhole — Python backend developer building high-concurrency FastAPI, PostgreSQL & Redis systems, ML microservices, and open-source fixes.">
+  <meta name="theme-color" content="#fbfaf6">
+
+  <!-- TODO: Replace with your final GitHub Pages URL after deployment (e.g. https://ifo45.github.io/portfolio/) -->
+  <link rel="canonical" href="https://ifo45.github.io/portfolio/">
+
+  <!-- Open Graph / Social Sharing -->
+  <!--
+    TODO: Create assets/og-image.png (1200x630 px):
+    - Background: #264653 (deep blue-green)
+    - Name: "Kartik Bhole" in large warm white (#fbfaf6) Inter/sans bold
+    - Pitch: "Backend developer who builds systems that stay correct under load."
+    - Accent strip / stat pills using #2a9d8f (teal), #e9c46a (saffron yellow), and #e76f51 (burnt orange)
+    - Update og:url, og:image, and twitter:image below with your final deployed URL.
+  -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kartik Bhole | Python Backend Developer">
+  <meta property="og:description" content="Backend developer building high-concurrency FastAPI, PostgreSQL & Redis systems, hybrid NLP microservices, and open-source fixes.">
+  <meta property="og:url" content="https://ifo45.github.io/portfolio/">
+  <meta property="og:image" content="https://ifo45.github.io/portfolio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kartik Bhole — Python Backend Developer portfolio preview">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kartik Bhole | Python Backend Developer">
+  <meta name="twitter:description" content="Backend developer building high-concurrency FastAPI, PostgreSQL & Redis systems, hybrid NLP microservices, and open-source fixes.">
+  <meta name="twitter:image" content="https://ifo45.github.io/portfolio/assets/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      var saved = null;
+      try {
+        saved = localStorage.getItem('kb-theme');
+      } catch (e) {}
+      var theme = (saved === 'light' || saved === 'dark')
+        ? saved
+        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.classList.add('js-enabled');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute('content', theme === 'dark' ? '#14262d' : '#fbfaf6');
+      }
+    })();
+  </script>
+
+  <!-- Single optional Google Font (Inter) with system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- TODO: Update "url" with your final GitHub Pages URL and add your LinkedIn URL to "sameAs" once ready -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Kartik Bhole",
+    "url": "https://ifo45.github.io/portfolio/",
+    "jobTitle": "Python Backend Developer",
+    "email": "mailto:kartikbhole837@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Vadodara",
+      "addressCountry": "IN"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Parul University, Vadodara"
+    },
+    "sameAs": [
+      "https://github.com/IFO45"
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="wordmark">Kartik Bhole</a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#opensource" class="nav-link">Open Source</a></li>
+          <li><a href="#github" class="nav-link">GitHub</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="assets/Kartik_Bhole_Resume.pdf" class="btn btn-sm btn-primary header-resume" download>
+          Resume
+        </a>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="Toggle colour theme"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="nav-toggle"
+          class="icon-btn mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <ul class="mobile-nav-list">
+        <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+        <li><a href="#opensource" class="mobile-nav-link">Open Source</a></li>
+        <li><a href="#github" class="mobile-nav-link">GitHub</a></li>
+        <li><a href="#about" class="mobile-nav-link">About</a></li>
+        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+        <li class="mobile-nav-cta">
+          <a href="assets/Kartik_Bhole_Resume.pdf" class="btn btn-primary btn-block" download>Download Resume (PDF)</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 1: HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="hero-meta">Vadodara, India · Open to relocate · Graduating July 2027</p>
+        <h1 id="hero-title" class="hero-name">Kartik Bhole</h1>
+        <p class="hero-pitch">Backend developer who builds systems that stay correct under load.</p>
+        <p class="hero-sub">
+          Final-year B.Tech CSE student working with Python, FastAPI, PostgreSQL and Redis.
+          Looking for software engineering roles and internships.
+        </p>
+
+        <div class="hero-actions">
+          <a href="assets/Kartik_Bhole_Resume.pdf" class="btn btn-cta" download>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download Resume
+          </a>
+
+          <a href="https://github.com/IFO45" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.05 11.05 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"></path>
+            </svg>
+            GitHub
+          </a>
+
+          <a href="mailto:kartikbhole837@gmail.com" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            Email me
+          </a>
+
+          
+          <a href="https://www.linkedin.com/in/kartikbhole/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+         
+        </div>
+
+        <ul class="stat-chips" aria-label="Key engineering highlights">
+          <li class="stat-chip">20/20 seats sold under 1,000 concurrent requests</li>
+          <li class="stat-chip">~3x throughput vs a PostgreSQL-only baseline</li>
+          <li class="stat-chip">2 merged PRs in 3k+ star open-source repos</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 2: FEATURED PROJECTS -->
+    <section id="projects" class="section" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="projects-heading" class="section-title">Featured Projects</h2>
+          <p class="section-intro">Measured systems with reproducible tests, architecture trade-offs, and live deployments.</p>
+        </div>
+
+        <div class="projects-stack">
+          <!-- PROJECT A -->
+          <article class="card project-card reveal" aria-labelledby="project-a-title">
+            <div class="project-top">
+              <div>
+                <h3 id="project-a-title" class="project-title">High-Concurrency Reservation Engine</h3>
+                <p class="project-summary">
+                  A seat-booking API that never oversells, even when thousands of requests hit it at the same moment.
+                </p>
+              </div>
+              <div class="project-links">
+                <a href="https://reservation-engine.onrender.com/demo" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+                  Live Demo
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+                <a href="https://github.com/IFO45/Reservation-Engine/" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                  GitHub
+                </a>
+              </div>
+            </div>
+
+            <ul class="tag-list" aria-label="Technologies used in High-Concurrency Reservation Engine">
+              <li class="tag">Python</li>
+              <li class="tag">FastAPI</li>
+              <li class="tag">PostgreSQL</li>
+              <li class="tag">Redis (Lua scripts)</li>
+              <li class="tag">Docker</li>
+              <li class="tag">pytest</li>
+              <li class="tag">httpx</li>
+              <li class="tag">k6</li>
+            </ul>
+
+            <dl class="metrics-grid">
+              <div class="metric-box">
+                <dt class="metric-label">seats sold exactly, across 3 runs</dt>
+                <dd class="metric-value">20/20</dd>
+              </div>
+              <div class="metric-box">
+                <dt class="metric-label">at 80 ms p95</dt>
+                <dd class="metric-value">1,926 req/s</dd>
+              </div>
+              <div class="metric-box">
+                <dt class="metric-label">throughput vs PostgreSQL-only baseline</dt>
+                <dd class="metric-value">~3x</dd>
+              </div>
+            </dl>
+
+            <div class="case-study-wrap">
+              <button
+                type="button"
+                class="btn btn-ghost case-toggle"
+                data-case-toggle
+                aria-expanded="false"
+                aria-controls="case-study-reservation"
+              >
+                <span class="case-toggle-label">Read the case study</span>
+                <svg class="chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+
+              <div id="case-study-reservation" class="case-study-body">
+                <div class="case-grid">
+                  <div class="case-block">
+                    <h4>Problem</h4>
+                    <p>
+                      A naive read-then-write booking flow checks availability, then updates it. Under 1,000 requests
+                      from 200 virtual users against 20 seats, two requests can both see “seat available”
+                      and both book it. The naive version oversold by up to 845 seats.
+                    </p>
+                  </div>
+
+                  <div class="case-block">
+                    <h4>Approach</h4>
+                    <p>
+                      Moved the check-and-decrement into one atomic Redis Lua script so no two requests can interleave,
+                      backed the result with PostgreSQL transactions for durable state, and added idempotency keys so a
+                      retried request cannot create a duplicate order. Built async integration tests with pytest and
+                      httpx, and load tests with k6.
+                    </p>
+                  </div>
+
+                  <div class="case-block">
+                    <h4>Result</h4>
+                    <p>
+                      Sold exactly 20/20 seats in 3 runs, verified from database rows. 1,926 req/s at 80 ms p95, compared
+                      with 572 req/s at 331 ms p95 for an atomic PostgreSQL UPDATE baseline (about 3x), measured with k6
+                      on a single Uvicorn process on the hold endpoint with a 1M-seat scenario.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Comparison Visual -->
+                <figure class="visual-box" aria-labelledby="res-bench-caption">
+                  <figcaption id="res-bench-caption" class="visual-title">
+                    Benchmark Comparison: PostgreSQL-only Baseline vs Redis Lua + PostgreSQL
+                  </figcaption>
+                  <p class="sr-only">
+                    Throughput: PostgreSQL-only baseline achieved 572 requests per second, while Redis Lua plus PostgreSQL achieved 1,926 requests per second, about 3x higher.
+                    p95 latency: PostgreSQL-only baseline was 331 milliseconds, while Redis Lua plus PostgreSQL was 80 milliseconds, about 4x lower.
+                  </p>
+                  <div class="bench-groups" aria-hidden="true">
+                    <div class="bench-group">
+                      <p class="bench-metric-name">Throughput <span>(higher is better)</span></p>
+                      <div class="bench-row">
+                        <span class="bench-label">PostgreSQL-only baseline</span>
+                        <div class="bench-track">
+                          <div class="bench-bar bench-bar-baseline" style="width: 30%;"></div>
+                        </div>
+                        <span class="bench-val">572 req/s</span>
+                      </div>
+                      <div class="bench-row">
+                        <span class="bench-label">Redis Lua + PostgreSQL</span>
+                        <div class="bench-track">
+                          <div class="bench-bar bench-bar-fast" style="width: 100%;"></div>
+                        </div>
+                        <span class="bench-val bench-val-strong">1,926 req/s</span>
+                      </div>
+                    </div>
+
+                    <div class="bench-group">
+                      <p class="bench-metric-name">p95 Latency <span>(lower is better)</span></p>
+                      <div class="bench-row">
+                        <span class="bench-label">PostgreSQL-only baseline</span>
+                        <div class="bench-track">
+                          <div class="bench-bar bench-bar-warn" style="width: 100%;"></div>
+                        </div>
+                        <span class="bench-val">331 ms</span>
+                      </div>
+                      <div class="bench-row">
+                        <span class="bench-label">Redis Lua + PostgreSQL</span>
+                        <div class="bench-track">
+                          <div class="bench-bar bench-bar-fast" style="width: 24%;"></div>
+                        </div>
+                        <span class="bench-val bench-val-strong">80 ms</span>
+                      </div>
+                    </div>
+                  </div>
+                </figure>
+
+                <!-- Flow Diagram -->
+                <!-- Verify each step in this flow diagram against the current Reservation-Engine code (e.g., exact order of idempotency lookup vs Redis Lua hold and PostgreSQL confirmation). -->
+                <!-- Phase 1: Hold -->
+                <figure class="visual-box" aria-labelledby="hold-flow-caption">
+                  <figcaption id="hold-flow-caption" class="visual-title">Request Flow: Hold Seats</figcaption>
+                  <div class="diagram-wrap">
+                    <svg class="flow-svg" viewBox="0 0 540 366" role="img" aria-labelledby="hold-svg-title hold-svg-desc">
+                      <title id="hold-svg-title">Reservation Engine hold flow</title>
+                      <desc id="hold-svg-desc">A client requests a seat hold. The FastAPI endpoint validates the request. A Redis Lua script atomically checks and decrements the seat counter, and rejects the request with a 409 when there are not enough seats. PostgreSQL then stores a pending reservation that expires in 10 minutes, and if that fails the seats are returned to Redis. The client receives a 201 response.</desc>
+                      <defs>
+                        <marker id="arrow-hold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                          <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-head"></path>
+                        </marker>
+                      </defs>
+
+                      <!-- Step 1 -->
+                      <rect x="60" y="10" width="420" height="46" rx="10" class="svg-box"></rect>
+                      <text x="270" y="38" text-anchor="middle" class="svg-text">Client: POST /api/reservations/hold</text>
+                      <line x1="270" y1="56" x2="270" y2="80" class="svg-line" marker-end="url(#arrow-hold)"></line>
+
+                      <!-- Step 2 -->
+                      <rect x="60" y="84" width="420" height="46" rx="10" class="svg-box"></rect>
+                      <text x="270" y="112" text-anchor="middle" class="svg-text">FastAPI endpoint (validates request)</text>
+                      <line x1="270" y1="130" x2="270" y2="154" class="svg-line" marker-end="url(#arrow-hold)"></line>
+
+                      <!-- Step 3 -->
+                      <rect x="35" y="158" width="470" height="52" rx="10" class="svg-box svg-box-teal"></rect>
+                      <text x="270" y="180" text-anchor="middle" class="svg-text svg-text-bold">Redis Lua script</text>
+                      <text x="270" y="198" text-anchor="middle" class="svg-subtext">Atomic check + decrement. Not enough seats: 409, no DB call</text>
+                      <line x1="270" y1="210" x2="270" y2="234" class="svg-line" marker-end="url(#arrow-hold)"></line>
+
+                      <!-- Step 4 -->
+                      <rect x="35" y="238" width="470" height="52" rx="10" class="svg-box"></rect>
+                      <text x="270" y="260" text-anchor="middle" class="svg-text svg-text-bold">PostgreSQL</text>
+                      <text x="270" y="278" text-anchor="middle" class="svg-subtext">INSERT reservation (PENDING, 10 min). On failure: seats returned</text>
+                      <line x1="270" y1="290" x2="270" y2="314" class="svg-line" marker-end="url(#arrow-hold)"></line>
+
+                      <!-- Step 5 -->
+                      <rect x="120" y="318" width="300" height="38" rx="10" class="svg-box svg-box-emphasis"></rect>
+                      <text x="270" y="342" text-anchor="middle" class="svg-text svg-text-bold">201 Created (reservation_id)</text>
+                    </svg>
+                  </div>
+                </figure>
+
+                <!-- Phase 2: Confirm -->
+                <figure class="visual-box" aria-labelledby="confirm-flow-caption">
+                  <figcaption id="confirm-flow-caption" class="visual-title">Request Flow: Confirm Payment</figcaption>
+                  <div class="diagram-wrap">
+                    <svg class="flow-svg" viewBox="0 0 540 366" role="img" aria-labelledby="confirm-svg-title confirm-svg-desc">
+                      <title id="confirm-svg-title">Reservation Engine confirm flow</title>
+                      <desc id="confirm-svg-desc">A client confirms a hold with an idempotency key. The FastAPI endpoint first claims the key in PostgreSQL: a finished duplicate returns the stored receipt, an in-progress duplicate returns 409, and a changed payload returns 422. The request that owns the key runs one PostgreSQL transaction that locks the pending hold, confirms it, creates the order and saves the receipt, or returns 410 if the hold expired. The client receives a 200 response.</desc>
+                      <defs>
+                        <marker id="arrow-confirm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                          <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-head"></path>
+                        </marker>
+                      </defs>
+
+                      <!-- Step 1 -->
+                      <rect x="60" y="10" width="420" height="46" rx="10" class="svg-box"></rect>
+                      <text x="270" y="38" text-anchor="middle" class="svg-text">Client: POST /confirm + Idempotency-Key</text>
+                      <line x1="270" y1="56" x2="270" y2="80" class="svg-line" marker-end="url(#arrow-confirm)"></line>
+
+                      <!-- Step 2 -->
+                      <rect x="60" y="84" width="420" height="46" rx="10" class="svg-box"></rect>
+                      <text x="270" y="112" text-anchor="middle" class="svg-text">FastAPI endpoint</text>
+                      <line x1="270" y1="130" x2="270" y2="154" class="svg-line" marker-end="url(#arrow-confirm)"></line>
+
+                      <!-- Step 3 -->
+                      <rect x="35" y="158" width="470" height="52" rx="10" class="svg-box svg-box-accent"></rect>
+                      <text x="270" y="180" text-anchor="middle" class="svg-text svg-text-bold">Claim idempotency key (PostgreSQL)</text>
+                      <text x="270" y="198" text-anchor="middle" class="svg-subtext">Done: stored receipt. In progress: 409. Payload changed: 422</text>
+                      <line x1="270" y1="210" x2="270" y2="234" class="svg-line" marker-end="url(#arrow-confirm)"></line>
+
+                      <!-- Step 4 -->
+                      <rect x="35" y="238" width="470" height="52" rx="10" class="svg-box"></rect>
+                      <text x="270" y="260" text-anchor="middle" class="svg-text svg-text-bold">PostgreSQL transaction</text>
+                      <text x="270" y="278" text-anchor="middle" class="svg-subtext">Lock hold, confirm, create order, save receipt. Expired: 410</text>
+                      <line x1="270" y1="290" x2="270" y2="314" class="svg-line" marker-end="url(#arrow-confirm)"></line>
+
+                      <!-- Step 5 -->
+                      <rect x="120" y="318" width="300" height="38" rx="10" class="svg-box svg-box-emphasis"></rect>
+                      <text x="270" y="342" text-anchor="middle" class="svg-text svg-text-bold">200 OK (order receipt)</text>
+                    </svg>
+                  </div>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT B -->
+          <article class="card project-card reveal" aria-labelledby="project-b-title">
+            <div class="project-top">
+              <div>
+                <h3 id="project-b-title" class="project-title">JobMatch AI (Resume-Job Matching System)</h3>
+                <p class="project-summary">
+                  Scores how well a resume fits a job role using a hybrid NLP engine, served by a separate ML microservice with automatic fallback.
+                </p>
+              </div>
+              <div class="project-links-col">
+                <div class="project-links">
+                  <a href="http://3.27.33.34:8000/" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+                    Live Demo
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                      <polyline points="15 3 21 3 21 9"></polyline>
+                      <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                  </a>
+                  <a href="https://github.com/IFO45/JobMatch-AI" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                    GitHub
+                  </a>
+                </div>
+                <p class="demo-note">Hosted on AWS EC2 over plain HTTP; if the browser warns, proceed or see the GitHub README.</p>
+              </div>
+            </div>
+
+            <ul class="tag-list" aria-label="Technologies used in JobMatch AI">
+              <li class="tag">Python</li>
+              <li class="tag">Django</li>
+              <li class="tag">Flask</li>
+              <li class="tag">scikit-learn</li>
+              <li class="tag">TF-IDF</li>
+              <li class="tag">LSA</li>
+              <li class="tag">NumPy</li>
+              <li class="tag">Docker</li>
+              <li class="tag">Docker Compose</li>
+              <li class="tag">AWS EC2</li>
+              <li class="tag">pytest</li>
+            </ul>
+
+            <dl class="metrics-grid">
+              <div class="metric-box">
+                <dt class="metric-label">top-1 correct on hand-labeled resumes (MRR 1.0)</dt>
+                <dd class="metric-value">12/12</dd>
+              </div>
+              <div class="metric-box">
+                <dt class="metric-label">server inference with caching (p50, local)</dt>
+                <dd class="metric-value">15.7 → 0.11 ms</dd>
+              </div>
+              <div class="metric-box">
+                <dt class="metric-label">skills normalised with alias resolution</dt>
+                <dd class="metric-value">50+</dd>
+              </div>
+            </dl>
+
+            <div class="case-study-wrap">
+              <button
+                type="button"
+                class="btn btn-ghost case-toggle"
+                data-case-toggle
+                aria-expanded="false"
+                aria-controls="case-study-jobmatch"
+              >
+                <span class="case-toggle-label">Read the case study</span>
+                <svg class="chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+
+              <div id="case-study-jobmatch" class="case-study-body">
+                <div class="case-grid">
+                  <div class="case-block">
+                    <h4>Problem</h4>
+                    <p>
+                      Keyword matching misses related skills and gives no explanation, so candidates cannot see why
+                      they scored low.
+                    </p>
+                  </div>
+
+                  <div class="case-block">
+                    <h4>Approach</h4>
+                    <p>
+                      Hybrid score = TF-IDF similarity (40%) + LSA semantic similarity (25%) + skill coverage (35%),
+                      with skill normalisation and alias resolution across 50+ skills. A Django backend calls a
+                      standalone Flask ML service over REST with timeouts and a fallback path when the service is slow
+                      or down. SHA-256-keyed LRU caching avoids recomputing repeated matches. Also includes resume
+                      parsing, skill-gap analysis, score breakdowns and match history.
+                    </p>
+                  </div>
+
+                  <div class="case-block">
+                    <h4>Result</h4>
+                    <p>
+                      Local server inference p50 15.7 ms cold → 0.11 ms warm (p95 19.5 ms → 0.17 ms). On the
+                      Render free tier, scoring 8 roles took 434 ms p95 end-to-end (warm). Top-1 correct on 12 of 12
+                      hand-labeled resumes. Found that 2 Gunicorn workers with per-process caches gave a 95% hit rate
+                      and planned a shared Redis cache. Deployed on AWS EC2 with Docker Compose.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Flow Diagram -->
+                <figure class="visual-box" aria-labelledby="jm-flow-caption">
+                  <figcaption id="jm-flow-caption" class="visual-title">Architecture & Scoring Flow</figcaption>
+                  <div class="diagram-wrap">
+                    <svg class="flow-svg" viewBox="0 0 560 510" role="img" aria-labelledby="jm-svg-title jm-svg-desc">
+                      <title id="jm-svg-title">JobMatch AI architecture and scoring flow</title>
+                      <desc id="jm-svg-desc">User uploads resume and picks job roles, sent to Django backend for parsing and skill normalisation, then a REST call to the Flask ML service with timeout and fallback, then an LRU cache lookup using a SHA-256 key. On cache hit it returns the cached score; on cache miss it computes TF-IDF 40 percent plus LSA 25 percent plus skill coverage 35 percent. The result produces a score breakdown and skill-gap analysis, is saved to match history, and is shown to the user.</desc>
+                      <defs>
+                        <marker id="arrow-jm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                          <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-head"></path>
+                        </marker>
+                      </defs>
+
+                      <!-- Step 1 -->
+                      <rect x="65" y="10" width="430" height="44" rx="10" class="svg-box"></rect>
+                      <text x="280" y="37" text-anchor="middle" class="svg-text">User uploads resume + picks job roles</text>
+                      <line x1="280" y1="54" x2="280" y2="76" class="svg-line" marker-end="url(#arrow-jm)"></line>
+
+                      <!-- Step 2 -->
+                      <rect x="45" y="80" width="470" height="46" rx="10" class="svg-box"></rect>
+                      <text x="280" y="108" text-anchor="middle" class="svg-text">Django backend (parsing, skill normalisation)</text>
+                      <line x1="280" y1="126" x2="280" y2="148" class="svg-line" marker-end="url(#arrow-jm)"></line>
+
+                      <!-- Step 3 -->
+                      <rect x="45" y="152" width="470" height="46" rx="10" class="svg-box svg-box-teal"></rect>
+                      <text x="280" y="180" text-anchor="middle" class="svg-text svg-text-bold">REST call to Flask ML service (timeout + fallback)</text>
+                      <line x1="280" y1="198" x2="280" y2="220" class="svg-line" marker-end="url(#arrow-jm)"></line>
+
+                      <!-- Step 4 -->
+                      <rect x="95" y="224" width="370" height="44" rx="10" class="svg-box svg-box-accent"></rect>
+                      <text x="280" y="251" text-anchor="middle" class="svg-text svg-text-bold">LRU cache lookup (SHA-256 key)</text>
+
+                      <!-- Branches -->
+                      <path d="M 200 268 L 200 284 L 125 284 L 125 298" fill="none" class="svg-line" marker-end="url(#arrow-jm)"></path>
+                      <path d="M 360 268 L 360 284 L 395 284 L 395 298" fill="none" class="svg-line" marker-end="url(#arrow-jm)"></path>
+
+                      <!-- Hit -->
+                      <rect x="20" y="302" width="210" height="58" rx="10" class="svg-box"></rect>
+                      <text x="125" y="326" text-anchor="middle" class="svg-text svg-text-bold">Cache hit</text>
+                      <text x="125" y="346" text-anchor="middle" class="svg-subtext">Return cached score</text>
+
+                      <!-- Miss -->
+                      <rect x="250" y="302" width="290" height="58" rx="10" class="svg-box"></rect>
+                      <text x="395" y="324" text-anchor="middle" class="svg-text svg-text-bold">Cache miss</text>
+                      <text x="395" y="343" text-anchor="middle" class="svg-subtext">TF-IDF (40%) + LSA (25%) + skills (35%)</text>
+
+                      <!-- Merge -->
+                      <path d="M 125 360 L 125 378 L 280 378 L 280 392" fill="none" class="svg-line" marker-end="url(#arrow-jm)"></path>
+                      <path d="M 395 360 L 395 378 L 280 378" fill="none" class="svg-line"></path>
+
+                      <!-- Step 5 -->
+                      <rect x="65" y="396" width="430" height="44" rx="10" class="svg-box"></rect>
+                      <text x="280" y="423" text-anchor="middle" class="svg-text">Score breakdown + skill-gap analysis</text>
+                      <line x1="280" y1="440" x2="280" y2="458" class="svg-line" marker-end="url(#arrow-jm)"></line>
+
+                      <!-- Step 6 -->
+                      <rect x="65" y="462" width="430" height="40" rx="10" class="svg-box svg-box-emphasis"></rect>
+                      <text x="280" y="487" text-anchor="middle" class="svg-text svg-text-bold">Saved to match history → shown to user</text>
+                    </svg>
+                  </div>
+                </figure>
+
+                <p class="honesty-note">
+                  <strong>Measurement notes:</strong> The 12-resume set is a small hand-labeled validation set, not a
+                  benchmark; the 0.11 ms figure is a cache hit, not raw model speed; latency numbers were measured on
+                  the Render free tier, and the live demo now runs on EC2.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!--
+            TODO_PROJECT_C: Optional Project C (API Monitoring & Incident Alerting Platform)
+            Uncomment and fill in your real description, repository URL, stack, and verified metrics only when ready.
+
+          <article class="card project-card reveal" aria-labelledby="project-c-title">
+            <div class="project-top">
+              <div>
+                <h3 id="project-c-title" class="project-title">API Monitoring & Incident Alerting Platform</h3>
+                <p class="project-summary">TODO_PROJECT_C_DESCRIPTION</p>
+              </div>
+              <div class="project-links">
+                <a href="TODO_PROJECT_C_REPO_URL" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                  GitHub
+                </a>
+              </div>
+            </div>
+            <ul class="tag-list">
+              <li class="tag">TODO_TECH</li>
+            </ul>
+          </article>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: OPEN SOURCE -->
+    <section id="opensource" class="section section-alt" aria-labelledby="opensource-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="opensource-heading" class="section-title">Open Source</h2>
+          <p class="section-intro">Merged contributions in active open-source repositories, tested and reviewed by maintainers.</p>
+        </div>
+
+        <div class="card table-card reveal">
+          <table class="oss-table">
+            <thead>
+              <tr>
+                <th scope="col">Project</th>
+                <th scope="col">Stars</th>
+                <th scope="col">PR</th>
+                <th scope="col">What I fixed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Project"><strong>Microsoft APM</strong></td>
+                <td data-label="Stars"><span class="stars-badge">4.6k+</span></td>
+                <td data-label="PR">
+                  <a href="https://github.com/microsoft/apm/pull/5948" class="inline-link" target="_blank" rel="noopener noreferrer">
+                    #5948
+                  </a>
+                  <span class="merged-pill">Merged</span>
+                </td>
+                <td data-label="What I fixed">
+                  Non-ASCII Unicode characters were being lost in Claude and Copilot native plugin settings; fixed it
+                  and added unit and integration regression tests (Unicode preservation, repeat-install consistency,
+                  existing settings). Addressed maintainer review.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Project"><strong>MemMachine</strong></td>
+                <td data-label="Stars"><span class="stars-badge">3.1k+</span></td>
+                <td data-label="PR">
+                  <a href="https://github.com/MemMachine/MemMachine/pull/2035" class="inline-link" target="_blank" rel="noopener noreferrer">
+                    #2035
+                  </a>
+                  <span class="merged-pill">Merged</span>
+                </td>
+                <td data-label="What I fixed">
+                  Pinned the Mintlify CLI version in the GitHub Actions docs workflow and Dockerfile for reproducible
+                  documentation builds; validated checks locally.
+                </td>
+              </tr>
+
+              <!--
+                ADD NEW MERGED PRs HERE (copy-paste one <tr> block below; merged PRs only):
+              <tr>
+                <td data-label="Project"><strong>Repo Name</strong></td>
+                <td data-label="Stars"><span class="stars-badge">Xk+</span></td>
+                <td data-label="PR">
+                  <a href="https://github.com/org/repo/pull/123" class="inline-link" target="_blank" rel="noopener noreferrer">
+                    #123
+                  </a>
+                  <span class="merged-pill">Merged</span>
+                </td>
+                <td data-label="What I fixed">Short, concrete description of what you fixed and how you tested it.</td>
+              </tr>
+              -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: GITHUB STATS -->
+    <section id="github" class="section" aria-labelledby="github-heading">
+      <div class="container">
+        <div class="section-header section-header-row reveal">
+          <div>
+            <h2 id="github-heading" class="section-title">GitHub Activity</h2>
+            <p class="section-intro">Live public profile metrics and non-fork repositories for <a href="https://github.com/IFO45" class="inline-link" target="_blank" rel="noopener noreferrer">@IFO45</a>.</p>
+          </div>
+          <a href="https://github.com/IFO45" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+            View Profile
+          </a>
+        </div>
+
+        <!-- Static fallback: visible without JS and restored if GitHub API is rate-limited/unavailable -->
+        <div id="gh-fallback" class="card gh-fallback reveal">
+          <p class="gh-fallback-text">See my work on GitHub</p>
+          <a href="https://github.com/IFO45" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            Visit github.com/IFO45
+          </a>
+        </div>
+
+        <!-- Skeleton loader shown while fetching -->
+        <div id="gh-skeleton" class="gh-skeleton" hidden aria-busy="true" aria-label="Loading GitHub statistics">
+          <div class="gh-stats-grid">
+            <div class="card skeleton-card"></div>
+            <div class="card skeleton-card"></div>
+            <div class="card skeleton-card"></div>
+            <div class="card skeleton-card"></div>
+          </div>
+          <div class="card skeleton-bar-card"></div>
+        </div>
+
+        <!-- Live stats container populated by js/main.js -->
+        <div id="gh-live" class="gh-live" hidden>
+          <div class="gh-stats-grid" id="gh-stats-grid"></div>
+
+          <div class="card gh-languages-card">
+            <h3 class="gh-subhead">Top Languages <span class="gh-subhead-note">(non-fork repos)</span></h3>
+            <div id="gh-lang-bar" class="lang-bar" role="img" aria-label="Top programming languages distribution"></div>
+            <ul id="gh-lang-legend" class="lang-legend"></ul>
+          </div>
+
+          <div class="gh-repos-block">
+            <h3 class="gh-subhead">Recent & Starred Repositories</h3>
+            <div id="gh-repos-grid" class="gh-repos-grid"></div>
+          </div>
+        </div>
+
+        <!-- Optional contribution heatmap (auto-hides if image fails to load) -->
+        <figure class="card gh-heatmap-card reveal">
+          <figcaption class="gh-subhead">Contribution Calendar</figcaption>
+          <div class="gh-heatmap-frame">
+            <img
+              src="https://ghchart.rshah.org/2a9d8f/IFO45"
+              alt="GitHub contribution heatmap for user IFO45"
+              loading="lazy"
+              decoding="async"
+              onerror="this.closest('figure').hidden = true;"
+            >
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SKILLS -->
+    <section id="skills" class="section section-alt" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="skills-heading" class="section-title">Skills</h2>
+        </div>
+
+        <div class="skills-grid reveal">
+          <div class="card skill-group">
+            <h3 class="skill-group-title">Languages</h3>
+            <ul class="tag-list">
+              <li class="tag">Python</li>
+              <li class="tag">C</li>
+              <li class="tag">JavaScript</li>
+              <li class="tag">SQL</li>
+            </ul>
+          </div>
+
+          <div class="card skill-group">
+            <h3 class="skill-group-title">Backend</h3>
+            <ul class="tag-list">
+              <li class="tag">FastAPI</li>
+              <li class="tag">Django</li>
+              <li class="tag">Flask</li>
+              <li class="tag">REST APIs</li>
+            </ul>
+          </div>
+
+          <div class="card skill-group">
+            <h3 class="skill-group-title">Databases</h3>
+            <ul class="tag-list">
+              <li class="tag">PostgreSQL</li>
+              <li class="tag">MySQL</li>
+              <li class="tag">MongoDB</li>
+              <li class="tag">Redis</li>
+            </ul>
+          </div>
+
+          <div class="card skill-group">
+            <h3 class="skill-group-title">ML / NLP</h3>
+            <ul class="tag-list">
+              <li class="tag">scikit-learn</li>
+              <li class="tag">NumPy</li>
+              <li class="tag">TF-IDF</li>
+              <li class="tag">LSA</li>
+            </ul>
+          </div>
+
+          <div class="card skill-group">
+            <h3 class="skill-group-title">Cloud and Tools</h3>
+            <ul class="tag-list">
+              <li class="tag">AWS EC2</li>
+              <li class="tag">Docker</li>
+              <li class="tag">Docker Compose</li>
+              <li class="tag">GitHub Actions</li>
+              <li class="tag">Git</li>
+              <li class="tag">pytest</li>
+              <li class="tag">k6</li>
+              <li class="tag">Render</li>
+            </ul>
+          </div>
+
+          <div class="card skill-group">
+            <h3 class="skill-group-title">Fundamentals</h3>
+            <ul class="tag-list">
+              <li class="tag">Data Structures and Algorithms</li>
+              <li class="tag">OOP</li>
+              <li class="tag">DBMS</li>
+              <li class="tag">Operating Systems</li>
+              <li class="tag">Computer Networks</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: ABOUT -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="about-heading" class="section-title">About</h2>
+        </div>
+
+        <div class="about-layout reveal">
+          <div class="about-copy">
+            <p>
+              I’m a final-year Computer Science student who likes backend problems where correctness matters:
+              race conditions, caching, latency and deployment. I measure my work with real benchmarks and I contribute
+              fixes to open-source projects, including Microsoft APM and MemMachine. I’m looking for a software
+              engineering role or internship where I can keep building reliable systems.
+            </p>
+          </div>
+
+          <div class="card education-card">
+            <h3 class="edu-heading">Education</h3>
+            <p class="edu-school">Parul University, Vadodara</p>
+            <p class="edu-degree">B.Tech in Computer Science and Engineering</p>
+            <p class="edu-meta">Expected July 2027 · CGPA 7.62 / 10 · No backlogs</p>
+          </div>
+        </div>
+
+        <p class="certifications-line reveal">
+          <strong>Certifications:</strong>
+          AWS Academy Cloud Foundations (Sep 2025) ·
+          NPTEL Elite: Introduction to IoT, 90%, top 5% (Oct 2026) ·
+          IBM SkillsBuild: AI Fundamentals (Sep 2025)
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 7: CONTACT -->
+    <section id="contact" class="section section-alt" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="card contact-card reveal">
+          <h2 id="contact-heading" class="section-title">Let’s talk</h2>
+          <p class="contact-location">Vadodara, India · Open to relocate</p>
+
+          <div class="email-row">
+            <a href="mailto:kartikbhole837@gmail.com" class="email-link">kartikbhole837@gmail.com</a>
+            <button type="button" id="copy-email-btn" class="btn btn-secondary btn-sm" data-email="kartikbhole837@gmail.com">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copy-email-text">Copy email</span>
+            </button>
+            <span id="copy-status" class="sr-only" role="status" aria-live="polite"></span>
+          </div>
+
+          <div class="contact-links">
+            <a href="https://github.com/IFO45" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+
+            
+            <a href="https://www.linkedin.com/in/kartikbhole/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+            
+
+            <a href="assets/Kartik_Bhole_Resume.pdf" class="btn btn-cta" download>
+              Download Resume (PDF)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Kartik Bhole · Built with HTML, CSS and JavaScript</p>
+      <a href="assets/Kartik_Bhole_Resume.pdf" class="inline-link" download>Download Resume</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
