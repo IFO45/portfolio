@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" style="color-scheme: dark;">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../fdf092feb71ad74c.css">
+  <title>JobMatch AI | Kartik Bhole</title>
+  <meta name="description"
+    content="Scores how well a resume fits a job role with a hybrid NLP engine, served by a separate ML microservice with automatic fallback.">
+  <meta name="application-name" content="Kartik Bhole">
+  <meta name="author" content="Kartik Bhole">
+  <meta name="keywords"
+    content="Kartik Bhole, JobMatch AI, Django, Flask, scikit-learn, TF-IDF, LSA, NLP, AWS EC2, Python Backend Developer">
+  <meta name="referrer" content="origin-when-cross-origin">
+  <meta name="creator" content="Kartik Bhole">
+  <meta name="publisher" content="Kartik Bhole">
+  <meta name="robots" content="index, follow">
+  <meta name="geo.region" content="IN-GJ">
+  <meta name="geo.placename" content="Vadodara">
+  <!-- TODO: Replace https://ifo45.github.io/portfolio/ with the final deployed GitHub Pages URL -->
+  <link rel="canonical" href="https://ifo45.github.io/portfolio/">
+  <meta property="og:title" content="JobMatch AI | Kartik Bhole">
+  <meta property="og:description"
+    content="Scores how well a resume fits a job role with a hybrid NLP engine, served by a separate ML microservice with automatic fallback.">
+  <meta property="og:url" content="https://ifo45.github.io/portfolio/">
+  <meta property="og:site_name" content="Kartik Bhole">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image:alt" content="JobMatch AI case study — Kartik Bhole">
+  <meta property="og:image" content="https://ifo45.github.io/portfolio/">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JobMatch AI | Kartik Bhole">
+  <meta name="twitter:description"
+    content="Scores how well a resume fits a job role with a hybrid NLP engine, served by a separate ML microservice with automatic fallback.">
+  <meta name="twitter:image" content="https://ifo45.github.io/portfolio/">
+  <meta name="theme-color" content="#14262d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <script id="theme-script">
+    (() => {
+      try {
+        const saved = localStorage.getItem('theme-mode');
+        const system = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        const theme = saved === 'light' || saved === 'dark' ? saved : system;
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      } catch {
+        document.documentElement.dataset.theme = 'dark';
+        document.documentElement.style.colorScheme = 'dark';
+      }
+    })();
+  </script>
+  <style>
+    .demo-warning {
+      display: block;
+      margin-top: 8px;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+    }
+    .cs-panel {
+      padding: clamp(20px, 3vw, 28px);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .cs-panel > .eyebrow {
+      color: var(--brand);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .cs-panel h3 {
+      margin-top: 8px;
+      color: var(--text);
+      font-size: 1.25rem;
+      font-weight: 750;
+      line-height: 1.15;
+    }
+    .cs-weight-bar {
+      display: flex;
+      height: 14px;
+      margin-top: 18px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-subtle);
+    }
+    .cs-weight-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 12px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+    .cs-weight-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cs-weight-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+    .cs-chart-group {
+      margin-top: 22px;
+      display: grid;
+      gap: 18px;
+    }
+    .cs-metric-block {
+      display: grid;
+      gap: 8px;
+    }
+    .cs-metric-title {
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 730;
+    }
+    .cs-metric-note {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .cs-bar-row {
+      display: grid;
+      grid-template-columns: minmax(115px, 160px) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+    }
+    .cs-bar-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .cs-bar-track {
+      height: 14px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+    .cs-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .cs-bar-fill.is-cold {
+      background: var(--stroke-strong);
+    }
+    .cs-bar-fill.is-warm {
+      background: var(--mint);
+    }
+    .cs-bar-value {
+      min-width: 72px;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .cs-caption {
+      margin-top: 16px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      line-height: 1.55;
+    }
+    .cs-flow-wrap {
+      margin-top: 18px;
+      overflow-x: auto;
+    }
+    .cs-flow-svg {
+      display: block;
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+    }
+    .cs-flow-list {
+      display: grid;
+      gap: 6px;
+      margin: 14px 0 0;
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+    @media (max-width: 640px) {
+      .cs-bar-row {
+        grid-template-columns: 1fr auto;
+      }
+      .cs-bar-track {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <main class="home-v2-shell">
+    <a class="home-v2-skip-link" href="#main-content">Skip to content</a>
+    <header class="home-v2-nav">
+      <div class="home-v2-container home-v2-nav-inner">
+        <a href="../../#home" class="home-v2-brand" aria-label="Kartik Bhole — home">
+          <span class="home-v2-brand-mark" aria-hidden="true">KB</span>
+          <span class="home-v2-brand-copy">
+            <span class="home-v2-brand-name">Kartik Bhole</span>
+            <span class="home-v2-brand-role">Python Backend</span>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Section navigation">
+          <a href="../../#work" class="active">Work</a>
+          <a href="../../#github">GitHub</a>
+          <a href="../../#practice">Capabilities</a>
+          <a href="../../#background">Background</a>
+          <a href="../../#contact">Contact</a>
+        </nav>
+        <div class="home-v2-nav-actions">
+          <a class="home-v2-resume-link" href="../../resume.pdf" download="">Resume
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-download" aria-hidden="true">
+              <path d="M12 15V3"></path>
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <path d="m7 10 5 5 5-5"></path>
+            </svg>
+          </a>
+          <button class="button button-secondary theme-toggle" type="button" id="theme-toggle-btn"
+            aria-label="Toggle color theme" aria-pressed="false">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-sun-medium" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 3v1"></path>
+              <path d="M12 20v1"></path>
+              <path d="M3 12h1"></path>
+              <path d="M20 12h1"></path>
+              <path d="m18.364 5.636-.707.707"></path>
+              <path d="m6.343 17.657-.707.707"></path>
+              <path d="m5.636 5.636.707.707"></path>
+              <path d="m17.657 17.657.707.707"></path>
+            </svg>Light
+          </button>
+        </div>
+        <div class="mobile-nav">
+          <button class="icon-button mobile-nav-toggle" type="button" aria-label="Open navigation menu"
+            aria-controls="mobile-nav-panel" aria-expanded="false" aria-haspopup="dialog">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-menu" aria-hidden="true">
+              <path d="M4 12h16"></path>
+              <path d="M4 18h16"></path>
+              <path d="M4 6h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="home-v2-main" id="main-content" tabindex="-1">
+      <section class="case-study-hero">
+        <div class="home-v2-container case-study-hero-layout">
+          <div class="case-study-hero-copy">
+            <a class="back-link" href="../../#work">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="m12 19-7-7 7-7"></path>
+                <path d="M19 12H5"></path>
+              </svg>
+              Back to selected work
+            </a>
+            <span class="eyebrow">Case study · ML system</span>
+            <h1>JobMatch AI</h1>
+            <p class="case-study-lede">Scores how well a resume fits a job role with a hybrid NLP engine, served by a separate ML microservice with automatic fallback.</p>
+            <div class="hero-actions" style="align-items: flex-start;">
+              <div>
+                <a class="home-v2-button home-v2-button-primary" href="http://3.27.33.34:8000/"
+                  target="_blank" rel="noreferrer">Live Demo
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M7 7h10v10"></path>
+                    <path d="M7 17 17 7"></path>
+                  </svg>
+                </a>
+                <span class="demo-warning">AWS EC2 (HTTP) — Your browser may show a warning</span>
+              </div>
+              <a class="home-v2-button home-v2-button-secondary" href="https://github.com/IFO45/JobMatch-AI"
+                target="_blank" rel="noreferrer">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path
+                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
+                  </path>
+                  <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                </svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+
+          <aside class="case-study-facts" aria-label="Project summary">
+            <div>
+              <span>Validation accuracy</span>
+              <strong>12/12 top-1 correct on hand-labeled resumes (MRR 1.0)</strong>
+            </div>
+            <div>
+              <span>Local inference (p50)</span>
+              <strong>15.7 → 0.11 ms with caching</strong>
+            </div>
+            <div>
+              <span>Skill taxonomy</span>
+              <strong>50+ skills normalised</strong>
+            </div>
+            <div>
+              <span>Stack</span>
+              <strong>Python, Django, Flask, scikit-learn, TF-IDF, LSA, NumPy, Docker, Docker Compose, AWS EC2, pytest</strong>
+            </div>
+            <a href="https://github.com/IFO45/JobMatch-AI" target="_blank" rel="noreferrer">
+              View repository
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M7 7h10v10"></path>
+                <path d="M7 17 17 7"></path>
+              </svg>
+            </a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="case-study-content-section">
+        <div class="home-v2-container case-study-content-grid">
+          <div>
+            <div class="case-study-sticky-label">
+              <span class="eyebrow">Engineering brief</span>
+              <h2>Explainable scoring, resilient serving.</h2>
+            </div>
+          </div>
+
+          <div class="case-study-detail-flow">
+            <div class="case-study-evidence-grid" aria-label="Headline numbers">
+              <article>
+                <span>Ranking</span>
+                <p>12/12 top-1 correct on hand-labeled resumes (MRR 1.0).</p>
+              </article>
+              <article>
+                <span>Caching</span>
+                <p>15.7 → 0.11 ms server inference with caching (p50, local).</p>
+              </article>
+              <article>
+                <span>Normalisation</span>
+                <p>50+ skills normalised with alias resolution.</p>
+              </article>
+            </div>
+
+            <div class="case-study-system">
+              <span class="eyebrow">Problem</span>
+              <h2>Opaque keyword matching misses fit.</h2>
+              <p class="case-study-lede" style="margin-top: 14px; font-size: 0.96rem;">
+                Keyword matching misses related skills and gives no explanation, so candidates cannot see why they scored low.
+              </p>
+            </div>
+
+            <div class="case-study-approach">
+              <span class="eyebrow">Approach</span>
+              <h2>Hybrid scoring behind a fault-tolerant ML service.</h2>
+              <ol>
+                <li>
+                  <span>01</span>
+                  <p>Hybrid score = TF-IDF similarity (40%) + LSA semantic similarity (25%) + skill coverage (35%), with skill normalisation and alias resolution across 50+ skills.</p>
+                </li>
+                <li>
+                  <span>02</span>
+                  <p>A Django backend calls a standalone Flask ML service over REST with timeouts and a fallback path.</p>
+                </li>
+                <li>
+                  <span>03</span>
+                  <p>SHA-256-keyed LRU caching avoids recomputing repeated matches.</p>
+                </li>
+                <li>
+                  <span>04</span>
+                  <p>Includes resume parsing, skill-gap analysis, score breakdowns, and match history.</p>
+                </li>
+              </ol>
+            </div>
+
+            <figure class="cs-panel" aria-labelledby="weights-title">
+              <span class="eyebrow">Scoring formula</span>
+              <h3 id="weights-title">Hybrid score weights</h3>
+              <div class="cs-weight-bar" role="img"
+                aria-label="Hybrid score composition: TF-IDF similarity 40%, skill coverage 35%, LSA semantic similarity 25%.">
+                <span style="width: 40%; background: var(--brand);"></span>
+                <span style="width: 35%; background: var(--secondary);"></span>
+                <span style="width: 25%; background: var(--signal);"></span>
+              </div>
+              <div class="cs-weight-legend">
+                <span class="cs-weight-item"><span class="cs-weight-dot" style="background: var(--brand);"></span>TF-IDF similarity (40%)</span>
+                <span class="cs-weight-item"><span class="cs-weight-dot" style="background: var(--secondary);"></span>Skill coverage (35%)</span>
+                <span class="cs-weight-item"><span class="cs-weight-dot" style="background: var(--signal);"></span>LSA semantic similarity (25%)</span>
+              </div>
+              <figcaption class="cs-caption">
+                Text summary: Final score combines TF-IDF similarity (40%), LSA semantic similarity (25%), and normalised skill coverage (35%).
+              </figcaption>
+            </figure>
+
+            <figure class="cs-panel" aria-labelledby="latency-title">
+              <span class="eyebrow">Caching measurement</span>
+              <h3 id="latency-title">Local server inference: cold vs cached (warm)</h3>
+              <div class="cs-chart-group" role="img"
+                aria-label="Local server inference latency bar chart: p50 cold is 15.7 ms vs warm cached 0.11 ms; p95 cold is 19.5 ms vs warm cached 0.17 ms.">
+                <div class="cs-metric-block">
+                  <div class="cs-metric-title">p50 latency <span class="cs-metric-note">(ms, lower is better)</span></div>
+                  <div class="cs-bar-row">
+                    <span class="cs-bar-label">Cold (uncached)</span>
+                    <div class="cs-bar-track"><div class="cs-bar-fill is-cold" style="width: 100%;"></div></div>
+                    <span class="cs-bar-value">15.7 ms</span>
+                  </div>
+                  <div class="cs-bar-row">
+                    <span class="cs-bar-label">Warm (LRU hit)</span>
+                    <div class="cs-bar-track"><div class="cs-bar-fill is-warm" style="width: 1%;"></div></div>
+                    <span class="cs-bar-value">0.11 ms</span>
+                  </div>
+                </div>
+                <div class="cs-metric-block">
+                  <div class="cs-metric-title">p95 latency <span class="cs-metric-note">(ms, lower is better)</span></div>
+                  <div class="cs-bar-row">
+                    <span class="cs-bar-label">Cold (uncached)</span>
+                    <div class="cs-bar-track"><div class="cs-bar-fill is-cold" style="width: 100%;"></div></div>
+                    <span class="cs-bar-value">19.5 ms</span>
+                  </div>
+                  <div class="cs-bar-row">
+                    <span class="cs-bar-label">Warm (LRU hit)</span>
+                    <div class="cs-bar-track"><div class="cs-bar-fill is-warm" style="width: 1%;"></div></div>
+                    <span class="cs-bar-value">0.17 ms</span>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="cs-caption">
+                Text summary: Local server inference drops from 15.7 ms p50 cold to 0.11 ms warm (p95: 19.5 ms cold to 0.17 ms warm) with SHA-256-keyed LRU caching. Note: 0.11 ms reflects a cache hit, not raw model inference speed.
+              </figcaption>
+            </figure>
+
+            <figure class="cs-panel" aria-labelledby="flow-title">
+              <span class="eyebrow">Request flow</span>
+              <h3 id="flow-title">Resume scoring &amp; fallback pipeline</h3>
+              <div class="cs-flow-wrap">
+                <svg class="cs-flow-svg" viewBox="0 0 860 256" role="img"
+                  aria-label="Flow diagram: User uploads resume goes to Django backend (parsing, normalisation), then REST call to Flask ML service (timeout + fallback), then LRU cache lookup (hit: cached score; miss: TF-IDF + LSA + skill coverage), then score breakdown and skill-gap analysis, then match history, then user.">
+                  <defs>
+                    <marker id="jm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+                      orient="auto-start-reverse">
+                      <path d="M 0 0 L 10 5 L 0 10 z" style="fill: var(--brand);"></path>
+                    </marker>
+                  </defs>
+
+                  <!-- Row 1 -->
+                  <rect x="8" y="18" width="160" height="84" rx="8"
+                    style="fill: var(--canvas); stroke: var(--stroke-strong); stroke-width: 1.5;"></rect>
+                  <text x="88" y="54" text-anchor="middle"
+                    style="fill: var(--text); font-size: 12px; font-weight: 700; font-family: var(--font-sans);">User uploads</text>
+                  <text x="88" y="72" text-anchor="middle"
+                    style="fill: var(--text-muted); font-size: 11px; font-family: var(--font-mono);">resume</text>
+
+                  <line x1="168" y1="60" x2="198" y2="60" style="stroke: var(--brand); stroke-width: 1.8;"
+                    marker-end="url(#jm-arrow)"></line>
+
+                  <rect x="202" y="18" width="192" height="84" rx="8"
+                    style="fill: var(--canvas); stroke: var(--stroke-strong); stroke-width: 1.5;"></rect>
+                  <text x="298" y="52" text-anchor="middle"
+                    style="fill: var(--text); font-size: 12px; font-weight: 700; font-family: var(--font-sans);">Django backend</text>
+                  <text x="298" y="72" text-anchor="middle"
+                    style="fill: var(--text-muted); font-size: 10.5px; font-family: var(--font-mono);">parsing, normalisation</text>
+
+                  <line x1="394" y1="60" x2="424" y2="60" style="stroke: var(--brand); stroke-width: 1.8;"
+                    marker-end="url(#jm-arrow)"></line>
+
+                  <rect x="428" y="18" width="196" height="84" rx="8"
+                    style="fill: var(--brand-soft); stroke: var(--brand); stroke-width: 1.8;"></rect>
+                  <text x="526" y="52" text-anchor="middle"
+                    style="fill: var(--text); font-size: 12px; font-weight: 700; font-family: var(--font-sans);">Flask ML service</text>
+                  <text x="526" y="72" text-anchor="middle"
+                    style="fill: var(--brand-strong); font-size: 10px; font-family: var(--font-mono);">REST · timeout + fallback</text>
+
+                  <line x1="624" y1="60" x2="654" y2="60" style="stroke: var(--brand); stroke-width: 1.8;"
+                    marker-end="url(#jm-arrow)"></line>
+
+                  <rect x="658" y="18" width="194" height="84" rx="8"
+                    style="fill: var(--canvas); stroke: var(--stroke-strong); stroke-width: 1.5;"></rect>
+                  <text x="755" y="46" text-anchor="middle"
+                    style="fill: var(--text); font-size: 12px; font-weight: 700; font-family: var(--font-sans);">LRU cache lookup</text>
+                  <text x="755" y="65" text-anchor="middle"
+                    style="fill: var(--mint); font-size: 9.8px; font-family: var(--font-mono);">hit: cached score</text>
+                  <text x="755" y="82" text-anchor="middle"
+                    style="fill: var(--text-muted); font-size: 9.6px; font-family: var(--font-mono);">miss: TF-IDF + LSA + skills</text>
+
+                  <!-- Connector Row 1 -> Row 2 -->
+                  <path d="M 755 102 L 755 128 L 210 128 L 210 150"
+                    style="fill: none; stroke: var(--brand); stroke-width: 1.8;" marker-end="url(#jm-arrow)"></path>
+
+                  <!-- Row 2 -->
+                  <rect x="88" y="154" width="244" height="84" rx="8"
+                    style="fill: var(--canvas); stroke: var(--stroke-strong); stroke-width: 1.5;"></rect>
+                  <text x="210" y="188" text-anchor="middle"
+                    style="fill: var(--text); font-size: 12px; font-weight: 700; font-family: var(--font-sans);">Score breakdown &amp;</text>
+                  <text x="210" y="208" text-anchor="middle"
+                    style="fill: var(--text-muted); font-size: 10.5px; font-family: var(--font-mono);">skill-gap analysis</text>
+
+                  <line x1="332" y1="196" x2="366" y2="196" style="stroke: var(--brand); stroke-width: 1.8;"
+                    marker-end="url(#jm-arrow)"></line>
+
+                  <rect x="370" y="154" width="180" height="84" rx="8"
+                    style="fill: var(--canvas); stroke: var(--stroke-strong); stroke-width: 1.5;"></rect>
+                  <text x="460" y="200" text-anchor="middle"
+                    style="fill: var(--text); font-size: 12px; font-weight: 700; font-family: var(--font-sans);">Match history</text>
+
+                  <line x1="550" y1="196" x2="584" y2="196" style="stroke: var(--brand); stroke-width: 1.8;"
+                    marker-end="url(#jm-arrow)"></line>
+
+                  <rect x="588" y="154" width="150" height="84" rx="8"
+                    style="fill: var(--mint-soft); stroke: var(--mint); stroke-width: 1.6;"></rect>
+                  <text x="663" y="200" text-anchor="middle"
+                    style="fill: var(--text); font-size: 12px; font-weight: 700; font-family: var(--font-sans);">User</text>
+                </svg>
+              </div>
+              <ol class="cs-flow-list">
+                <li>User uploads resume</li>
+                <li>Django backend (parsing, normalisation)</li>
+                <li>REST call to Flask ML service (timeout + fallback)</li>
+                <li>LRU cache lookup (hit: cached score; miss: TF-IDF + LSA + skill coverage)</li>
+                <li>Score breakdown and skill-gap analysis</li>
+                <li>Match history</li>
+                <li>User</li>
+              </ol>
+            </figure>
+
+            <div class="case-study-delivery-grid">
+              <article class="case-study-verification">
+                <span class="eyebrow">Result</span>
+                <h2>Measured caching &amp; deployment.</h2>
+                <ul>
+                  <li>Local server inference p50 15.7 ms cold → 0.11 ms warm (p95 19.5 ms → 0.17 ms).</li>
+                  <li>On the Render free tier, scoring 8 roles took 434 ms p95 end-to-end (warm).</li>
+                  <li>Top-1 correct on 12 of 12 hand-labeled resumes.</li>
+                  <li>2 Gunicorn workers with per-process caches gave a 95% hit rate; a shared Redis cache is planned.</li>
+                  <li>Now deployed on AWS EC2 with Docker Compose.</li>
+                </ul>
+              </article>
+              <article class="case-study-boundary">
+                <span class="eyebrow">Notes &amp; caveats</span>
+                <p>The 12-resume set is a small hand-labeled validation set, not a benchmark; 0.11 ms is a cache hit, not raw model speed; latency was measured on Render&rsquo;s free tier while the live demo now runs on EC2.</p>
+              </article>
+            </div>
+
+            <div class="case-study-stack">
+              <span class="eyebrow">Tech stack</span>
+              <div class="case-study-stack-list">
+                <span>Python</span>
+                <span>Django</span>
+                <span>Flask</span>
+                <span>scikit-learn</span>
+                <span>TF-IDF</span>
+                <span>LSA</span>
+                <span>NumPy</span>
+                <span>Docker</span>
+                <span>Docker Compose</span>
+                <span>AWS EC2</span>
+                <span>pytest</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-study-next">
+        <div class="home-v2-container case-study-next-inner">
+          <div>
+            <span class="eyebrow">Previous case study</span>
+            <h2>High-Concurrency Reservation Engine</h2>
+          </div>
+          <a class="home-v2-button home-v2-button-primary" href="../reservation-engine/">Read case study
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="home-v2-footer">
+      <div class="home-v2-container home-v2-footer-inner">
+        <span>© Kartik Bhole</span>
+        <a href="../../resume.pdf" download="">Resume
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-download" aria-hidden="true">
+            <path d="M12 15V3"></path>
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <path d="m7 10 5 5 5-5"></path>
+          </svg>
+        </a>
+        <a href="#top">Back to top
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-arrow-up-right" aria-hidden="true">
+            <path d="M7 7h10v10"></path>
+            <path d="M7 17 17 7"></path>
+          </svg>
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="../../assets/site.js"></script>
+  <script src="../../js/reveal.js" defer></script>
+</body>
+
+</html>
